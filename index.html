@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habtom bete-webet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: #FAF6F0; font-family: 'DM Sans', sans-serif; color: #2C1810; }
+  ::selection { background: rgba(196,154,122,0.25); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 600ms cubic-bezier(0,0,0.2,1) both; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms cubic-bezier(0,0,0.2,1), transform 600ms cubic-bezier(0,0,0.2,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- i18n.jsx -->
+<script type="text/babel">
+// i18n.jsx — Translations + Ethiopian date/time/currency helpers
+// Habtom bete-webet — Addis Ababa
+
+// ─── Translations ────────────────────────────────────────────
+const translations = {
+  en: {
+    // Nav
+    home: 'Home', stylists: 'Stylists', services: 'Services', shop: 'Shop', cart: 'Cart',
+    bookNow: 'Book Now', bookAppointment: 'Book Appointment',
+    // Hero
+    welcomeTo: 'Welcome to Habtom bete-webet',
+    heroTitle1: 'Your Best Hair', heroTitle2: 'Day Starts Here',
+    heroQuote: '"Because your hair deserves hands that truly care."',
+    shopProducts: 'Shop Products', exploreProducts: 'Explore Products',
+    // Stats
+    expertStylists: 'Expert Stylists', happyClients: 'Happy Clients',
+    trustedSince: 'Trusted Since 2018', clientRating: 'Client Rating',
+    scroll: 'Scroll',
+    // Sections
+    whatWeOffer: 'What We Offer',
+    servicesForVision: 'Services for Every Vision',
+    bookAService: 'Book a Service',
+    theTeam: 'The Team',
+    meetTheHands: 'Meet the Hands', behindTheMagic: 'Behind the Magic',
+    viewAllStylists: 'View All Stylists', bookWith: 'Book with',
+    theShop: 'The Shop',
+    stylistApproved: 'Stylist-Approved', favourites: 'Favourites',
+    shopAll: 'Shop All',
+    inspirationGallery: 'Inspiration Gallery',
+    looksWeveCreated: "Looks We've Created",
+    readyToTransform: 'Ready to Transform?',
+    bestHairDayCta: 'Your best hair day is one click away',
+    // Booking
+    appointmentBooking: 'Appointment Booking',
+    bookYourVisit: 'Book Your Visit',
+    stepStylist: 'Stylist', stepService: 'Service',
+    stepDateTime: 'Date & Time', stepDetails: 'Your Details',
+    whoToSee: 'Who would you like to see?',
+    selectStylist: 'Select a stylist or let us match you with the best available.',
+    whatService: 'What service do you need?',
+    chooseFromRange: 'Choose from our range of professional services.',
+    whenWorks: 'When works for you?',
+    chooseDateTime: 'Choose your preferred date and time.',
+    selectDate: 'Select Date', selectTime: 'Select Time',
+    yourDetails: 'Your Details',
+    almostThere: "Almost there — just a few details to confirm your booking.",
+    fullName: 'Full Name', email: 'Email Address', phone: 'Phone Number',
+    specialRequests: 'Special Requests (optional)',
+    specialRequestsPh: 'Let us know anything we should know before your visit…',
+    bookingSummary: 'Booking Summary',
+    stylist: 'Stylist', service: 'Service', date: 'Date', time: 'Time',
+    paymentMethod: 'Payment Method',
+    paymentCashOnArrival: 'Cash on arrival',
+    paymentCashNote: 'Pay in person at the salon — Ethiopian Birr (cash) accepted',
+    confirmBooking: 'Confirm Booking',
+    continueBtn: 'Continue', back: 'Back', cancel: 'Cancel',
+    youreSet: "You're All Set!",
+    appointmentConfirmed: 'Your appointment has been confirmed.',
+    duration: 'Duration', total: 'Total', free: 'Free',
+    confirmationSent: 'Confirmation sent to',
+    payAtSalon: 'Please bring cash payment to the salon at your appointment time.',
+    backToHome: 'Back to Home',
+    // Shop
+    stylistApprovedHair: 'Stylist-Approved Hair Care',
+    everyProduct: 'Every product chosen by our stylists for professional results at home.',
+    addToCart: 'Add to Cart', added: '✓ Added',
+    allCategories: 'All', itemInCart: 'item in cart', itemsInCart: 'items in cart',
+    // Cart
+    checkout: 'Checkout', yourCart: 'Your Cart',
+    yourCartEmpty: 'Your cart is empty',
+    browseCollection: 'Browse our stylist-approved hair care collection.',
+    orderSummary: 'Order Summary',
+    subtotal: 'Subtotal', shipping: 'Shipping', tax: 'Tax (VAT 15%)',
+    freeShipping: 'Free delivery in Addis Ababa for orders over 5,000 Br',
+    deliveryDetails: 'Delivery Details',
+    streetAddress: 'Street Address', city: 'City / Sub-City', kebele: 'Kebele',
+    placeOrder: 'Place Order', orderPlaced: 'Order Placed!',
+    thankYou: 'Thank you', confirmEmail: 'Confirmation sent to',
+    paymentOnDelivery: 'Cash on Delivery',
+    paymentDeliveryNote: 'Pay in Birr when our courier delivers your order in Addis Ababa.',
+    continueShopping: 'Continue Shopping',
+    addMoreShipping: 'Add %s more for free delivery ✨',
+    deliversIn: 'Delivers in 2–3 days within Addis Ababa.',
+    // Footer
+    aboutLumiere: 'A premium hair salon experience in Addis Ababa — where every visit leaves you feeling your most beautiful self.',
+    visit: 'Visit', ourStylists: 'Our Stylists',
+    bookAnAppointment: 'Book an Appointment', giftCards: 'Gift Cards',
+    allProducts: 'All Products', shampoo: 'Shampoo', treatments: 'Treatments', styling: 'Styling',
+    about: 'About', ourStory: 'Our Story', careers: 'Careers', press: 'Press', contactUs: 'Contact Us',
+    privacy: 'Privacy Policy', terms: 'Terms', accessibility: 'Accessibility',
+    address: 'Bole Medhanialem, Addis Ababa, Ethiopia',
+    // Testimonial
+    testimonialQuote: "I've been coming to Habtom bete-webet for three years. Marie just gets my hair — I leave feeling like a completely different woman every single time.",
+    testimonialAuthor: '— Hiwot T., Loyal Client Since 2023',
+  },
+
+  am: {
+    home: 'መነሻ', stylists: 'ስታይሊስቶች', services: 'አገልግሎቶች', shop: 'ሱቅ', cart: 'ጋሪ',
+    bookNow: 'አሁን ይያዙ', bookAppointment: 'ቀጠሮ ይያዙ',
+    welcomeTo: 'እንኳን ወደ ሃብቶም ቤተ-ውበት በደህና መጡ',
+    heroTitle1: 'ምርጥ የጸጉር', heroTitle2: 'ቀንዎ እዚህ ይጀምራል',
+    heroQuote: '"ምክንያቱም ጸጉርዎ በእርግጥ የሚንከባከበው እጅ ይገባዋል።"',
+    shopProducts: 'ምርቶችን ይግዙ', exploreProducts: 'ምርቶችን ይመልከቱ',
+    expertStylists: 'ባለሙያ ስታይሊስቶች', happyClients: 'ደስተኛ ደንበኞች',
+    trustedSince: 'ከ2018 ጀምሮ የታመነ', clientRating: 'የደንበኛ ደረጃ',
+    scroll: 'ይጎትቱ',
+    whatWeOffer: 'የምናቀርበው',
+    servicesForVision: 'ለሁሉም ራዕይ አገልግሎቶች',
+    bookAService: 'አገልግሎት ይያዙ',
+    theTeam: 'ቡድኑ',
+    meetTheHands: 'የአስማቱን', behindTheMagic: 'እጆች ይተዋወቁ',
+    viewAllStylists: 'ሁሉንም ስታይሊስቶች ይመልከቱ', bookWith: 'ቀጠሮ ከ',
+    theShop: 'ሱቁ',
+    stylistApproved: 'በስታይሊስቶች የተመረጡ', favourites: 'ተወዳጅ ምርቶች',
+    shopAll: 'ሁሉንም ይመልከቱ',
+    inspirationGallery: 'የመነሳሳት ጋለሪ',
+    looksWeveCreated: 'ለደንበኞቻችን የሰራነው',
+    readyToTransform: 'ለለውጥ ዝግጁ ነዎት?',
+    bestHairDayCta: 'ምርጥ ቀንዎ በአንድ ጠቅታ ይርቅዎታል',
+    appointmentBooking: 'ቀጠሮ መያዣ',
+    bookYourVisit: 'ጉብኝትዎን ይያዙ',
+    stepStylist: 'ስታይሊስት', stepService: 'አገልግሎት',
+    stepDateTime: 'ቀን እና ሰዓት', stepDetails: 'የእርስዎ ዝርዝሮች',
+    whoToSee: 'ማንን ማየት ይፈልጋሉ?',
+    selectStylist: 'ስታይሊስት ይምረጡ ወይም በተሻለ የሚገኝ እንዲመደብልዎ ይፍቀዱ።',
+    whatService: 'ምን አገልግሎት ይፈልጋሉ?',
+    chooseFromRange: 'ከባለሙያ አገልግሎቶቻችን ይምረጡ።',
+    whenWorks: 'መቼ ይስማማዎታል?',
+    chooseDateTime: 'የሚመርጡትን ቀንና ሰዓት ይምረጡ።',
+    selectDate: 'ቀን ይምረጡ', selectTime: 'ሰዓት ይምረጡ',
+    yourDetails: 'የእርስዎ ዝርዝሮች',
+    almostThere: 'ቅርብ ነዎት — ጥቂት ዝርዝሮችን ያስገቡ።',
+    fullName: 'ሙሉ ስም', email: 'ኢሜይል', phone: 'ስልክ ቁጥር',
+    specialRequests: 'ልዩ ጥያቄዎች (አማራጭ)',
+    specialRequestsPh: 'ከመምጣትዎ በፊት ማወቅ ያለብን ካለ ይንገሩን…',
+    bookingSummary: 'የቀጠሮ ማጠቃለያ',
+    stylist: 'ስታይሊስት', service: 'አገልግሎት', date: 'ቀን', time: 'ሰዓት',
+    paymentMethod: 'የክፍያ መንገድ',
+    paymentCashOnArrival: 'በሳሎኑ በጥሬ ገንዘብ',
+    paymentCashNote: 'በሳሎኑ በመገኘት በብር ይክፈሉ — በቀጠሮዎ ቀን',
+    confirmBooking: 'ቀጠሮውን ያረጋግጡ',
+    continueBtn: 'ቀጥል', back: 'ተመለስ', cancel: 'ሰርዝ',
+    youreSet: 'ሁሉም ተዘጋጅቷል!',
+    appointmentConfirmed: 'ቀጠሮዎ ተረጋግጧል።',
+    duration: 'ቆይታ', total: 'ጠቅላላ', free: 'ነፃ',
+    confirmationSent: 'ማረጋገጫ ተልኳል ወደ',
+    payAtSalon: 'እባክዎ በቀጠሮዎ ጊዜ የጥሬ ገንዘብ ክፍያ ይዘው ይምጡ።',
+    backToHome: 'ወደ መነሻ ይመለሱ',
+    stylistApprovedHair: 'በስታይሊስት የጸደቀ የጸጉር እንክብካቤ',
+    everyProduct: 'ሁሉም ምርት በስታይሊስቶቻችን የተመረጠ ነው።',
+    addToCart: 'ጋሪ ላይ ጨምር', added: '✓ ተጨምሯል',
+    allCategories: 'ሁሉም', itemInCart: 'እቃ በጋሪ', itemsInCart: 'እቃዎች በጋሪ',
+    checkout: 'ክፍያ', yourCart: 'የእርስዎ ጋሪ',
+    yourCartEmpty: 'ጋሪዎ ባዶ ነው',
+    browseCollection: 'የስታይሊስት የተመረጡ ምርቶቻችንን ይመልከቱ።',
+    orderSummary: 'የትዕዛዝ ማጠቃለያ',
+    subtotal: 'ድምር', shipping: 'መላኪያ', tax: 'ቫት 15%',
+    freeShipping: 'ከ5,000 ብር በላይ ለሆኑ ትዕዛዞች በአዲስ አበባ ነፃ መላኪያ',
+    deliveryDetails: 'የመላኪያ ዝርዝሮች',
+    streetAddress: 'አድራሻ', city: 'ከተማ / ክፍለ ከተማ', kebele: 'ቀበሌ',
+    placeOrder: 'ትዕዛዝ ይስጡ', orderPlaced: 'ትዕዛዝዎ ተቀብሏል!',
+    thankYou: 'እናመሰግናለን', confirmEmail: 'ማረጋገጫ ተልኳል ወደ',
+    paymentOnDelivery: 'በመላኪያ ጊዜ በጥሬ ገንዘብ',
+    paymentDeliveryNote: 'ምርቱ ሲደርስ በብር ይክፈሉ — በአዲስ አበባ ውስጥ ብቻ።',
+    continueShopping: 'ግዢውን ይቀጥሉ',
+    addMoreShipping: '%s ተጨማሪ ለነፃ መላኪያ ✨',
+    deliversIn: 'በ2-3 ቀናት ውስጥ በአዲስ አበባ ይደርሳል።',
+    aboutLumiere: 'የመጀመሪያ ደረጃ የፀጉር ሳሎን በአዲስ አበባ — እያንዳንዱ ጉብኝት እርስዎን የበለጠ ቆንጆ ያደርግዎታል።',
+    visit: 'ጉብኝት', ourStylists: 'ስታይሊስቶቻችን',
+    bookAnAppointment: 'ቀጠሮ ይያዙ', giftCards: 'የስጦታ ካርዶች',
+    allProducts: 'ሁሉም ምርቶች', shampoo: 'ሻምፖ', treatments: 'ህክምናዎች', styling: 'ስታይሊንግ',
+    about: 'ስለ እኛ', ourStory: 'ታሪካችን', careers: 'ስራዎች', press: 'ፕሬስ', contactUs: 'ያግኙን',
+    privacy: 'የግል ግላዊነት', terms: 'ውሎች', accessibility: 'ተደራሽነት',
+    address: 'ቦሌ መድሃኒዓለም፣ አዲስ አበባ፣ ኢትዮጵያ',
+    testimonialQuote: 'ለሦስት ዓመታት ወደ ሃብቶም ቤተ-ውበት እመጣለሁ። ማሪ ጸጉሬን ያውቀዋል — በእያንዳንዱ ጊዜ ሙሉ በሙሉ የተለየ ሴት ሆኜ እወጣለሁ።',
+    testimonialAuthor: '— ህይወት ት.፣ ከ2023 ጀምሮ ታማኝ ደንበኛ',
+  },
+
+  om: {
+    home: 'Manguddoo', stylists: 'Stayilistoota', services: 'Tajaajila', shop: 'Suuqii', cart: 'Konkolaataa',
+    bookNow: 'Amma Galmaa\'i', bookAppointment: 'Beellama Galmeessi',
+    welcomeTo: 'Baga Gara Saaloonii Habtom bete-webet Dhuftan',
+    heroTitle1: 'Guyyaa Rifeensa', heroTitle2: 'Kee Bareedaan Asitti Eegala',
+    heroQuote: '"Sababiin isaa rifeensi kee harka of\'eeggu qaba."',
+    shopProducts: 'Meeshaalee Bitadhu', exploreProducts: 'Meeshaalee Ilaali',
+    expertStylists: 'Stayilistoota Ogeessa', happyClients: 'Maamiloota Gammachuu',
+    trustedSince: 'Bara 2018 Irraa Eegalee', clientRating: 'Sadarkaa Maamilaa',
+    scroll: 'Gad-aanaa',
+    whatWeOffer: 'Maal Dhiyeessina',
+    servicesForVision: 'Tajaajila Hawwii Hundaaf',
+    bookAService: 'Tajaajila Galmeessi',
+    theTeam: 'Garee Keenya',
+    meetTheHands: 'Harka Hojii', behindTheMagic: 'Bareedinaa Beeki',
+    viewAllStylists: 'Stayilistoota Hunda Ilaali', bookWith: 'Wajjin galmaa\'i',
+    theShop: 'Suuqii Keenya',
+    stylistApproved: 'Stayilistoonni Filataniii', favourites: 'Jaalatamaa',
+    shopAll: 'Hunda Ilaali',
+    inspirationGallery: 'Gaaleerii Kakaastuu',
+    looksWeveCreated: 'Bifa Uumne',
+    readyToTransform: 'Jijjiiramaaf Qophaaʼaa?',
+    bestHairDayCta: 'Guyyaan rifeensa kee gaariin tuqaa tokko duraa jira',
+    appointmentBooking: 'Beellama Galmeessuu',
+    bookYourVisit: 'Daawwii Kee Galmeessi',
+    stepStylist: 'Stayilist', stepService: 'Tajaajila',
+    stepDateTime: 'Guyyaa fi Sa\'aatii', stepDetails: 'Odeeffannoo Keessan',
+    whoToSee: 'Eenyu arguu barbaadda?',
+    selectStylist: 'Stayilist filadhu ykn nuuf isa argamu filadhuf.',
+    whatService: 'Tajaajila kam barbaadda?',
+    chooseFromRange: 'Tajaajila ogeessa keenya keessaa filadhu.',
+    whenWorks: 'Yeroo kam sitti tola?',
+    chooseDateTime: 'Guyyaa fi sa\'aatii filattan filadhaa.',
+    selectDate: 'Guyyaa Filadhu', selectTime: 'Sa\'aatii Filadhu',
+    yourDetails: 'Odeeffannoo Keessan',
+    almostThere: 'Dhihaattaniittu — odeeffannoo muraasa galchaa.',
+    fullName: 'Maqaa Guutuu', email: 'Imeelii', phone: 'Lakkoofsa Bilbilaa',
+    specialRequests: 'Gaaffii Addaa (filannoo)',
+    specialRequestsPh: 'Waan beekuu qabnu yoo jiraate nuti himaa…',
+    bookingSummary: 'Cuunfaa Beellamaa',
+    stylist: 'Stayilist', service: 'Tajaajila', date: 'Guyyaa', time: 'Sa\'aatii',
+    paymentMethod: 'Mala Kaffaltii',
+    paymentCashOnArrival: 'Saaloonii keessatti maallaqaan',
+    paymentCashNote: 'Yeroo dhuftan saaloonii keessatti Birriin kaffalaa',
+    confirmBooking: 'Beellama Mirkaneessi',
+    continueBtn: 'Itti Fufi', back: 'Duubatti', cancel: 'Haqi',
+    youreSet: 'Hunduu Qophaaʼeera!',
+    appointmentConfirmed: 'Beellamni keessan mirkanaaʼeera.',
+    duration: 'Yeroo', total: 'Ida\'ama', free: 'Bilisaa',
+    confirmationSent: 'Mirkanneessi gara',
+    payAtSalon: 'Yeroo beellama keessanii maallaqa qabachuun kottaa.',
+    backToHome: 'Gara Manguddootti Deebi\'i',
+    stylistApprovedHair: 'Kunuunsa Rifeensa Stayilistoonni Mirkaneessanii',
+    everyProduct: 'Tokkoon tokkoon meeshaa stayilistoota keenyaan filatame.',
+    addToCart: 'Konkolaataatti Dabaluu', added: '✓ Dabalame',
+    allCategories: 'Hunda', itemInCart: 'meeshaa konkolaataa keessa', itemsInCart: 'meeshaalee konkolaataa keessa',
+    checkout: 'Kaffaltii', yourCart: 'Konkolaataa Keessan',
+    yourCartEmpty: 'Konkolaataan keessan duwwaa dha',
+    browseCollection: 'Kunuunsa rifeensa keenya ilaalaa.',
+    orderSummary: 'Cuunfaa Ajajaa',
+    subtotal: 'Ida\'ama Xiqqaa', shipping: 'Geejjibsa', tax: 'VAT 15%',
+    freeShipping: 'Ajajaa Birrii 5,000 ol Finfinnee keessatti geejjibni bilisaa',
+    deliveryDetails: 'Odeeffannoo Geejjibsaa',
+    streetAddress: 'Teessoo', city: 'Magaalaa / Kutaa Magaalaa', kebele: 'Kebele',
+    placeOrder: 'Ajaja Galchi', orderPlaced: 'Ajajni Galchaameera!',
+    thankYou: 'Galatoomaa', confirmEmail: 'Mirkanneessi gara',
+    paymentOnDelivery: 'Yeroo Geejjibsuun Maallaqaan',
+    paymentDeliveryNote: 'Yeroo meeshaan gahu Birriin kaffalaa — Finfinnee qofa keessatti.',
+    continueShopping: 'Bittaa Itti Fufi',
+    addMoreShipping: '%s dabalataa geejjibsa bilisaaf ✨',
+    deliversIn: 'Guyyaa 2–3 keessatti Finfinnee keessatti dhaqqaba.',
+    aboutLumiere: 'Saaloonii rifeensa olaanaa Finfinnee keessaa — daawwiin tokkoon tokkoon isaa bareedaa isin taasisa.',
+    visit: 'Daawwii', ourStylists: 'Stayilistoota Keenya',
+    bookAnAppointment: 'Beellama Galmeessi', giftCards: 'Kaardii Kennaa',
+    allProducts: 'Meeshaalee Hunda', shampoo: 'Shaampoo', treatments: 'Yaala', styling: 'Stayilingii',
+    about: 'Waa\'ee', ourStory: 'Seenaa Keenya', careers: 'Hojiilee', press: 'Pireesi', contactUs: 'Nu Quunnamaa',
+    privacy: 'Iccitii', terms: 'Haalota', accessibility: 'Argamummaa',
+    address: 'Bolee Medhanialem, Finfinnee, Itoophiyaa',
+    testimonialQuote: 'Waggaa sadiif Habtom bete-webet dhufeera. Maaree rifeensa kiyya ni beeka — yeroo hunda dubartii guutumaan guutuutti adda ta\'e ta\'ee baʼa.',
+    testimonialAuthor: '— Hiwoot T., bara 2023 irraa eegalee maamila amanamaa',
+  },
+
+  ti: {
+    home: 'መበገሲ', stylists: 'ስታይሊስታት', services: 'ኣገልግሎታት', shop: 'ሱቕ', cart: 'ዕንኪሊል',
+    bookNow: 'ሕጂ ቅረቡ', bookAppointment: 'ቆጸራ ያዙ',
+    welcomeTo: 'ናብ ሃብቶም ቤተ-ውበት ብደሓን መጻእኩም',
+    heroTitle1: 'ጽቡቕ መዓልቲ', heroTitle2: 'ጸጉርኹም ኣብዚ ይጅምር',
+    heroQuote: '"ጸጉርኹም ብሓቂ ዘሐበለ ኢድ ይግባእ።"',
+    shopProducts: 'ምህርቲ ግዙኡ', exploreProducts: 'ምህርቲ ርኣዩ',
+    expertStylists: 'ሞያውያን ስታይሊስታት', happyClients: 'ሕጉሳት ዓማዊል',
+    trustedSince: 'ካብ 2018 ዝተኣመነ', clientRating: 'ደረጃ ዓማዊል',
+    scroll: 'ጎቱ',
+    whatWeOffer: 'ንምን ንህብ',
+    servicesForVision: 'ኣገልግሎታት ንኹሉ ራእይ',
+    bookAService: 'ኣገልግሎት ቅረቡ',
+    theTeam: 'ጋንታ',
+    meetTheHands: 'ጻዕሪ ዘለዎ', behindTheMagic: 'ኣእዳው ተራኸቡ',
+    viewAllStylists: 'ኩሎም ስታይሊስታት ርኣዩ', bookWith: 'ቆጸራ ምስ',
+    theShop: 'ሱቕና',
+    stylistApproved: 'ብስታይሊስት ዝተመረጹ', favourites: 'ተወዳዳሪ ምህርቲ',
+    shopAll: 'ኩሉ ርኣዩ',
+    inspirationGallery: 'ናይ መነቃቕሒ ጋለሪ',
+    looksWeveCreated: 'ዝፈጠርናዮ መልክዕ',
+    readyToTransform: 'ንለውጢ ድሉዋት ድኹም?',
+    bestHairDayCta: 'ጽቡቕ መዓልትኻ ብሓደ ጠውቕ ይርሕቕ',
+    appointmentBooking: 'ቆጸራ ምሓዝ',
+    bookYourVisit: 'ምብጻሕኻ ያዝ',
+    stepStylist: 'ስታይሊስት', stepService: 'ኣገልግሎት',
+    stepDateTime: 'ዕለትን ሰዓትን', stepDetails: 'ዝርዝርካ',
+    whoToSee: 'መን ክትርኢ ትደሊ?',
+    selectStylist: 'ስታይሊስት ምረጹ ወይ ብጽቡቕ ዝርከብ ንሕና ንምደበልኩም።',
+    whatService: 'እንታይ ኣገልግሎት ትደሊ?',
+    chooseFromRange: 'ካብ ሞያውያን ኣገልግሎታትና ምረጹ።',
+    whenWorks: 'መዓስ ይሰማማዓካ?',
+    chooseDateTime: 'እትደልዮ ዕለትን ሰዓትን ምረጹ።',
+    selectDate: 'ዕለት ምረጹ', selectTime: 'ሰዓት ምረጹ',
+    yourDetails: 'ዝርዝርካ',
+    almostThere: 'ቅርብ ኢኹም — ሒደት ዝርዝራት ኣእትዉ።',
+    fullName: 'ምሉእ ስም', email: 'ኢመይል', phone: 'ቁጽሪ ስልኪ',
+    specialRequests: 'ፍሉይ ሕቶታት (ምርጫ)',
+    specialRequestsPh: 'ቅድሚ ምምጻእካ ክንፈልጦ ዘለና እንተሎ ንገሩና…',
+    bookingSummary: 'መጠቓለሊ ቆጸራ',
+    stylist: 'ስታይሊስት', service: 'ኣገልግሎት', date: 'ዕለት', time: 'ሰዓት',
+    paymentMethod: 'ኣገባብ ክፍሊት',
+    paymentCashOnArrival: 'ኣብ ሳሎን ብጥረ ገንዘብ',
+    paymentCashNote: 'ኣብ ሳሎን ብመጺእኩም ብብር ክፈሉ',
+    confirmBooking: 'ቆጸራ ኣረጋግጹ',
+    continueBtn: 'ቀጽሉ', back: 'ተመለሱ', cancel: 'ሰርዙ',
+    youreSet: 'ኩሉ ድሉው እዩ!',
+    appointmentConfirmed: 'ቆጸራኹም ተረጋጊጹ።',
+    duration: 'ጊዜ', total: 'ጠቕላላ', free: 'ናጻ',
+    confirmationSent: 'ኣረጋጋጺ ተላኢኹ ናብ',
+    payAtSalon: 'ብእዋን ቆጸራኹም ጥረ ገንዘብ ሒዝኩም ምጹ።',
+    backToHome: 'ናብ መበገሲ ተመለሱ',
+    stylistApprovedHair: 'ብስታይሊስት ዝተመስከረ ናይ ጸጉሪ ክንክን',
+    everyProduct: 'ነፍሲ ወከፍ ምህርቲ ብስታይሊስታትና ዝተመረጸ እዩ።',
+    addToCart: 'ናብ ዕንኪሊል ወስኹ', added: '✓ ተወሲኹ',
+    allCategories: 'ኩሉ', itemInCart: 'ኣቕሓ ኣብ ዕንኪሊል', itemsInCart: 'ኣቕሑ ኣብ ዕንኪሊል',
+    checkout: 'ክፍሊት', yourCart: 'ዕንኪሊልካ',
+    yourCartEmpty: 'ዕንኪሊልካ ጥራዩ እዩ',
+    browseCollection: 'ናይ ስታይሊስት ዝተመርጸ ናይ ጸጉሪ ክንክን ርኣዩ።',
+    orderSummary: 'መጠቓለሊ ትእዛዝ',
+    subtotal: 'ድምር', shipping: 'መሰዳድ', tax: 'ቫት 15%',
+    freeShipping: 'ኣብ ኣዲስ ኣበባ ካብ 5,000 ብር ንላዕሊ ዝኾኑ ትእዛዛት ብናጻ ይመሓላለፉ',
+    deliveryDetails: 'መሰዳድ ዝርዝር',
+    streetAddress: 'ኣድራሻ', city: 'ከተማ / ክፍለ ከተማ', kebele: 'ቀበሌ',
+    placeOrder: 'ትእዛዝ ሃቡ', orderPlaced: 'ትእዛዝ ተወሲዱ!',
+    thankYou: 'የቐንየልና', confirmEmail: 'ኣረጋጋጺ ተላኢኹ ናብ',
+    paymentOnDelivery: 'ብእዋን መሰዳድ ብጥረ ገንዘብ',
+    paymentDeliveryNote: 'ምህርቲ ምስ በጽሐ ብብር ክፈሉ — ኣብ ኣዲስ ኣበባ ጥራይ።',
+    continueShopping: 'ዕድጊት ቀጽሉ',
+    addMoreShipping: '%s ተወሰኽቲ ንናጻ መሰዳድ ✨',
+    deliversIn: 'ኣብ ውሽጢ 2-3 መዓልታት ኣብ ኣዲስ ኣበባ ይበጽሕ።',
+    aboutLumiere: 'ናይ ላዕሊ ደረጃ ናይ ጸጉሪ ሳሎን ኣብ ኣዲስ ኣበባ — ነፍሲ ወከፍ ምብጻሕ ብዝያዳ ጽቡቕ ይገብረካ።',
+    visit: 'ምብጻሕ', ourStylists: 'ስታይሊስታትና',
+    bookAnAppointment: 'ቆጸራ ያዙ', giftCards: 'ናይ ህያብ ካርድ',
+    allProducts: 'ኩሉ ምህርቲ', shampoo: 'ሻምፖ', treatments: 'ሕክምና', styling: 'ስታይል',
+    about: 'ብዛዕባና', ourStory: 'ታሪኽና', careers: 'ስራሕ', press: 'ሕትመት', contactUs: 'ርኸቡና',
+    privacy: 'ብሕታውነት', terms: 'ውዕላት', accessibility: 'ተበጻሕነት',
+    address: 'ቦሌ መድሃኒዓለም፣ ኣዲስ ኣበባ፣ ኢትዮጵያ',
+    testimonialQuote: 'ንሰለስተ ዓመታት ናብ ሃብቶም ቤተ-ውበት እመጽእ ኣለኹ። ማሪ ጸጉረይ ይፈልጦ — ኩሉ ጊዜ ካልእ ሰበይቲ ኮይነ እወጽእ።',
+    testimonialAuthor: '— ህይወት ት.፣ ካብ 2023 እማናዊት ዓማዊል',
+  },
+};
+
+// ─── Ethiopian Calendar ──────────────────────────────────────
+const ETH_MONTHS = {
+  en: ['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miyazya','Ginbot','Sene','Hamle','Nehase','Pagume'],
+  am: ['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜ'],
+  om: ['Fuulbana','Onkololeessa','Sadaasa','Muddee','Amajjii','Guraandhala','Bitooteessa','Eebla','Caamsaa','Waxabajjii','Adoolessa','Hagayya','Qaammee'],
+  ti: ['መስከረም','ጥቅምቲ','ሕዳር','ታሕሳስ','ጥሪ','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰነ','ሓምለ','ነሓሰ','ጳጉሜን'],
+};
+
+const ETH_DAYS = {
+  en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+  am: ['እሑድ','ሰኞ','ማክሰ','ረቡዕ','ሐሙስ','ዓርብ','ቅዳሜ'],
+  om: ['Dilbata','Wiixata','Kibxata','Roobii','Kamisa','Jimaata','Sanbata'],
+  ti: ['ሰንበት','ሰኑይ','ሰሉስ','ረቡዕ','ሓሙስ','ዓርቢ','ቀዳም'],
+};
+
+// Convert Gregorian → Ethiopian (simplified algorithm — accurate within a day)
+function gregorianToEthiopian(gd) {
+  const gy = gd.getFullYear();
+  const gm = gd.getMonth() + 1;
+  const gdd = gd.getDate();
+
+  // Ethiopian New Year is Sept 11 (or 12 in Gregorian leap years)
+  const isLeap = (gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0);
+  const ethNewYearDay = isLeap ? 12 : 11;
+
+  // Days into Gregorian year
+  const daysInGregMonth = [31, isLeap?29:28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  let gdoy = 0;
+  for (let i = 0; i < gm - 1; i++) gdoy += daysInGregMonth[i];
+  gdoy += gdd;
+
+  // Ethiopian new year day-of-year
+  let ethNewYearDoy = 0;
+  for (let i = 0; i < 8; i++) ethNewYearDoy += daysInGregMonth[i]; // through August
+  ethNewYearDoy += ethNewYearDay;
+
+  let ey, edoy;
+  if (gdoy >= ethNewYearDoy) {
+    ey = gy - 7;
+    edoy = gdoy - ethNewYearDoy + 1;
+  } else {
+    ey = gy - 8;
+    // Previous Eth year
+    const prevIsLeap = ((gy-1) % 4 === 0 && (gy-1) % 100 !== 0) || ((gy-1) % 400 === 0);
+    const prevDays = prevIsLeap ? 366 : 365;
+    let prevEthNewYearDoy = 0;
+    const prevDaysInMonth = [31, prevIsLeap?29:28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    for (let i = 0; i < 8; i++) prevEthNewYearDoy += prevDaysInMonth[i];
+    prevEthNewYearDoy += prevIsLeap ? 12 : 11;
+    edoy = prevDays - prevEthNewYearDoy + gdoy + 1;
+  }
+
+  // Ethiopian months: 12 × 30 days + Pagume (5 or 6)
+  let em = Math.floor((edoy - 1) / 30) + 1;
+  let ed = ((edoy - 1) % 30) + 1;
+  if (em > 13) { em = 13; ed = edoy - 360; }
+
+  return { year: ey, month: em, day: ed, dow: gd.getDay() };
+}
+
+function formatEthDate(gd, lang) {
+  const e = gregorianToEthiopian(gd);
+  const monthName = ETH_MONTHS[lang][e.month - 1];
+  const dayName = ETH_DAYS[lang][e.dow];
+  return `${dayName}, ${monthName} ${e.day}`;
+}
+
+// ─── Ethiopian Time ──────────────────────────────────────────
+// Ethiopian day starts at 6 AM (sunrise). 6 AM = 12 o'clock.
+// 7 AM Greg = 1:00 Eth (Tewat / morning)
+// 1 PM Greg = 7:00 Eth (Ke se'at / afternoon)
+function toEthTime(hour24, lang) {
+  const ethHour = ((hour24 + 6) % 12) || 12;
+  const isMorning = hour24 >= 6 && hour24 < 12;
+  const period = lang==='am' ? (isMorning?'ጠዋት':'ከሰዓት')
+              : lang==='ti' ? (isMorning?'ናይ ንግሆ':'ድሕሪ ቀትሪ')
+              : lang==='om' ? (isMorning?'ganama':'waaree booda')
+              : (isMorning?'morning':'afternoon');
+  return `${ethHour}:00 ${period}`;
+}
+
+// ─── Currency (Ethiopian Birr) ───────────────────────────────
+function formatBirr(amount, lang) {
+  const formatted = Math.round(amount).toLocaleString('en-US');
+  if (lang === 'am' || lang === 'ti') return `${formatted} ብር`;
+  return `${formatted} Br`;
+}
+
+// ─── Phone Format ────────────────────────────────────────────
+const PHONE_PLACEHOLDER = '+251 91 234 5678';
+const PHONE_DISPLAY = '+251 91 555 0123';
+
+// ─── React Context ───────────────────────────────────────────
+const LangContext = React.createContext({ lang: 'en', setLang: () => {}, t: k => k });
+
+function LangProvider({ children }) {
+  // Default to English. Storage key 'ls_lang_v2' resets any prior test selections.
+  const [lang, setLang] = React.useState(() => {
+    const stored = localStorage.getItem('ls_lang_v2');
+    return stored || 'en';
+  });
+  React.useEffect(() => { localStorage.setItem('ls_lang_v2', lang); }, [lang]);
+  const t = React.useCallback((key) => (translations[lang] && translations[lang][key]) || translations.en[key] || key, [lang]);
+  return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>;
+}
+
+function useLang() { return React.useContext(LangContext); }
+
+// Apply lang-specific fonts based on script
+function getLangFontFamily(lang) {
+  if (lang === 'am' || lang === 'ti') return "'Noto Sans Ethiopic', 'DM Sans', sans-serif";
+  return "'DM Sans', sans-serif";
+}
+function getDisplayFontFamily(lang) {
+  if (lang === 'am' || lang === 'ti') return "'Noto Serif Ethiopic', 'Playfair Display', serif";
+  return "'Playfair Display', serif";
+}
+
+Object.assign(window, { translations, LangProvider, useLang, formatEthDate, toEthTime, formatBirr, gregorianToEthiopian, ETH_MONTHS, ETH_DAYS, getLangFontFamily, getDisplayFontFamily, PHONE_PLACEHOLDER, PHONE_DISPLAY });
+
+</script>
+
+<!-- Header.jsx -->
+<script type="text/babel">
+// Header.jsx — Sticky navigation with language switcher
+function Header({ page, setPage, cartCount }) {
+  const [scrolled, setScrolled] = React.useState(false);
+  const [langOpen, setLangOpen] = React.useState(false);
+  const { lang, setLang, t } = useLang();
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  React.useEffect(() => {
+    const close = () => setLangOpen(false);
+    if (langOpen) {
+      setTimeout(() => document.addEventListener('click', close, { once: true }), 0);
+    }
+  }, [langOpen]);
+
+  const isHome = page === 'home';
+  const dark = isHome && !scrolled;
+
+  const navStyle = {
+    position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+    padding: '0 40px', height: 72,
+    background: dark ? 'rgba(44,24,16,0.7)' : 'rgba(250,246,240,0.95)',
+    backdropFilter: 'blur(14px)',
+    borderBottom: dark ? '1px solid rgba(255,253,249,0.1)' : '1px solid #EDE0D6',
+    transition: 'all 400ms cubic-bezier(0.4,0,0.2,1)',
+    fontFamily: getLangFontFamily(lang),
+  };
+
+  const linkColor = dark ? 'rgba(255,253,249,0.82)' : '#6B4A3C';
+  const logoColor = dark ? '#FFFDF9' : '#2C1810';
+
+  const langs = [
+    { code:'en', label:'English', short:'EN' },
+    { code:'am', label:'አማርኛ', short:'አማ' },
+    { code:'om', label:'Afaan Oromoo', short:'OR' },
+    { code:'ti', label:'ትግርኛ', short:'ትግ' },
+  ];
+  const currentLang = langs.find(l => l.code===lang) || langs[0];
+
+  const links = [
+    { key:'home', label:t('home') },
+    { key:'stylists', label:t('stylists') },
+    { key:'services', label:t('services') },
+    { key:'shop', label:t('shop') },
+  ];
+
+  return (
+    <nav style={navStyle}>
+      <div style={{ display:'flex', alignItems:'center', gap:10, cursor:'pointer' }} onClick={() => setPage('home')}>
+        <svg width="26" height="26" fill="none" stroke={dark?'#D4AF6E':'#C49A7A'} strokeWidth="1.5" strokeLinecap="round" viewBox="0 0 28 28">
+          <circle cx="7" cy="7" r="3.5"/><circle cx="7" cy="21" r="3.5"/>
+          <line x1="10" y1="9.5" x2="24" y2="14"/><line x1="10" y1="18.5" x2="24" y2="14"/>
+          <line x1="24" y1="14" x2="28" y2="17"/><line x1="24" y1="14" x2="28" y2="11"/>
+        </svg>
+        <span style={{ fontFamily:"'Playfair Display',serif", fontSize:21, color:logoColor, letterSpacing:'-0.3px', transition:'color 300ms' }}>Habtom bete-webet</span>
+      </div>
+
+      <div style={{ display:'flex', alignItems:'center', gap:28 }}>
+        {links.map(l => (
+          <a key={l.key} onClick={() => setPage(l.key)} style={{
+            fontSize:14, fontWeight:500, color: page===l.key ? '#C49A7A' : linkColor,
+            cursor:'pointer', textDecoration:'none', transition:'color 150ms',
+            borderBottom: page===l.key ? '1.5px solid #C49A7A' : '1.5px solid transparent',
+            paddingBottom:2,
+          }}>{l.label}</a>
+        ))}
+      </div>
+
+      <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+        {/* Language switcher */}
+        <div style={{ position:'relative' }} onClick={e => e.stopPropagation()}>
+          <button onClick={() => setLangOpen(o => !o)} style={{
+            display:'flex', alignItems:'center', gap:6, padding:'0 12px', height:34,
+            borderRadius:9999, background:'transparent',
+            border:`1.5px solid ${dark?'rgba(255,253,249,0.25)':'#DDD0C8'}`,
+            color:linkColor, fontSize:12, fontWeight:600, cursor:'pointer',
+            fontFamily:'inherit', transition:'all 150ms',
+          }}>
+            <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            {currentLang.short}
+            <svg width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ transform: langOpen?'rotate(180deg)':'', transition:'transform 200ms' }}><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          {langOpen && (
+            <div style={{
+              position:'absolute', top:'calc(100% + 8px)', right:0, minWidth:180,
+              background:'#fff', borderRadius:12, boxShadow:'0 8px 32px rgba(140,80,40,0.18)',
+              border:'1px solid #EDE0D6', overflow:'hidden', zIndex:300,
+            }}>
+              {langs.map(l => (
+                <div key={l.code} onClick={(e) => { e.stopPropagation(); setLang(l.code); setLangOpen(false); }} style={{
+                  padding:'10px 16px', cursor:'pointer', fontSize:14,
+                  background: lang===l.code ? '#FDF4EF' : '#fff',
+                  color: lang===l.code ? '#A8784E' : '#4A2D22',
+                  fontWeight: lang===l.code ? 600 : 400,
+                  display:'flex', alignItems:'center', justifyContent:'space-between',
+                  transition:'background 120ms',
+                }}
+                  onMouseEnter={e => { if (lang!==l.code) e.currentTarget.style.background='#FAF6F0'; }}
+                  onMouseLeave={e => { if (lang!==l.code) e.currentTarget.style.background='#fff'; }}
+                >
+                  <span>{l.label}</span>
+                  {lang===l.code && <svg width="14" height="14" fill="none" stroke="#C49A7A" strokeWidth="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Search */}
+        <button onClick={() => setPage('shop')} style={{ background:'none', border:'none', cursor:'pointer', color:linkColor, padding:8, borderRadius:8, display:'flex', alignItems:'center' }}>
+          <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        {/* Cart */}
+        <button onClick={() => setPage('cart')} style={{ background:'none', border:'none', cursor:'pointer', color:linkColor, padding:8, borderRadius:8, display:'flex', alignItems:'center', position:'relative' }}>
+          <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          {cartCount > 0 && <span style={{ position:'absolute', top:4, right:4, width:14, height:14, background:'#C49A7A', borderRadius:'50%', fontSize:9, fontWeight:700, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center' }}>{cartCount}</span>}
+        </button>
+
+        {/* Book Now */}
+        <button onClick={() => setPage('booking')} style={{
+          background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999,
+          padding:'0 20px', height:38, fontSize:13, fontWeight:600, cursor:'pointer',
+          boxShadow:'0 2px 10px rgba(196,154,122,0.30)', transition:'all 200ms',
+          fontFamily:'inherit', whiteSpace:'nowrap',
+        }}>{t('bookNow')}</button>
+      </div>
+    </nav>
+  );
+};
+
+Object.assign(window, { Header });
+
+</script>
+
+<!-- Hero.jsx -->
+<script type="text/babel">
+// Hero.jsx — Homepage hero + home sections
+function Hero({ setPage }) {
+  const [loaded, setLoaded] = React.useState(false);
+  const { t, lang } = useLang();
+  React.useEffect(() => { setTimeout(() => setLoaded(true), 100); }, []);
+
+  return (
+    <section style={{
+      position:'relative', height:'100vh', minHeight:600,
+      background:'#2C1810',
+      display:'flex', alignItems:'center', overflow:'hidden',
+      fontFamily: getLangFontFamily(lang),
+    }}>
+      <div style={{
+        position:'absolute', inset:0,
+        backgroundImage:'url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=2000&q=80&auto=format&fit=crop)',
+        backgroundSize:'cover', backgroundPosition:'center 30%',
+        filter:'brightness(0.7) saturate(1.05)',
+      }}/>
+      <div style={{ position:'absolute', inset:0, background:'linear-gradient(110deg, rgba(44,24,16,0.85) 0%, rgba(44,24,16,0.55) 45%, rgba(74,45,34,0.35) 75%, rgba(196,154,122,0.20) 100%)', pointerEvents:'none' }}/>
+      <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'40%', background:'linear-gradient(to top, rgba(26,13,7,0.7), transparent)', pointerEvents:'none' }}/>
+      <div style={{ position:'absolute', top:'-10%', right:'-5%', width:600, height:600, borderRadius:'50%', background:'radial-gradient(circle, rgba(212,175,110,0.18), transparent 70%)', pointerEvents:'none' }}/>
+
+      <div style={{ position:'relative', maxWidth:1200, margin:'0 auto', padding:'0 48px', paddingTop:72, width:'100%' }}>
+        <div style={{ opacity: loaded?1:0, transform: loaded?'translateY(0)':'translateY(28px)', transition:'all 700ms cubic-bezier(0,0,0.2,1)' }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#D4AF6E', marginBottom:20 }}>
+            {t('welcomeTo')}
+          </div>
+          <h1 style={{ fontFamily: getDisplayFontFamily(lang), fontSize:'clamp(38px,5.5vw,72px)', fontWeight:700, color:'#FFFDF9', lineHeight:1.1, letterSpacing:'-0.02em', marginBottom:24, maxWidth:760 }}>
+            {t('heroTitle1')}<br/>{t('heroTitle2')}
+          </h1>
+          <p style={{ fontFamily: lang==='en' ? "'Cormorant Garamond',serif" : getLangFontFamily(lang), fontStyle: lang==='en'?'italic':'normal', fontSize:'clamp(17px,2vw,24px)', color:'rgba(255,253,249,0.78)', lineHeight:1.6, maxWidth:520, marginBottom:40, fontWeight:300 }}>
+            {t('heroQuote')}
+          </p>
+          <div style={{ display:'flex', gap:14, flexWrap:'wrap' }}>
+            <button onClick={() => setPage('booking')} style={{
+              background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999,
+              padding:'0 32px', height:52, fontSize:15, fontWeight:600, cursor:'pointer',
+              boxShadow:'0 4px 20px rgba(196,154,122,0.35)', transition:'all 200ms',
+              display:'flex', alignItems:'center', gap:8, fontFamily:'inherit',
+            }}>
+              {t('bookAppointment')}
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button onClick={() => setPage('shop')} style={{
+              background:'transparent', color:'#FFFDF9', border:'1.5px solid rgba(255,253,249,0.4)', borderRadius:9999,
+              padding:'0 28px', height:52, fontSize:15, fontWeight:500, cursor:'pointer', transition:'all 200ms', fontFamily:'inherit',
+            }}>
+              {t('shopProducts')}
+            </button>
+          </div>
+        </div>
+
+        <div style={{
+          display:'flex', gap:48, marginTop:64, flexWrap:'wrap',
+          opacity: loaded?1:0, transform: loaded?'translateY(0)':'translateY(20px)',
+          transition:'all 900ms 200ms cubic-bezier(0,0,0.2,1)',
+        }}>
+          {[['12+', t('expertStylists')],['2,400+', t('happyClients')],['8 ' + (lang==='am'?'ዓመት':lang==='om'?'waggaa':lang==='ti'?'ዓመታት':'yrs'), t('trustedSince')],['★ 4.9', t('clientRating')]].map(([n,l]) => (
+            <div key={l}>
+              <div style={{ fontFamily: getDisplayFontFamily(lang), fontSize:28, fontWeight:700, color:'#D4AF6E' }}>{n}</div>
+              <div style={{ fontSize:12, color:'rgba(255,253,249,0.6)', marginTop:2 }}>{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ position:'absolute', bottom:32, left:'50%', transform:'translateX(-50%)', display:'flex', flexDirection:'column', alignItems:'center', gap:6, opacity:0.5 }}>
+        <span style={{ fontSize:10, fontWeight:500, letterSpacing:'0.15em', color:'#FFFDF9', textTransform:'uppercase' }}>{t('scroll')}</span>
+        <div style={{ width:1, height:40, background:'linear-gradient(to bottom, #FFFDF9, transparent)' }}/>
+      </div>
+    </section>
+  );
+};
+
+// ── Services Section ─────────────────────────────────────────
+const ServicesSection = ({ setPage }) => {
+  const { t, lang } = useLang();
+  const services = [
+    { icon:'✂', titleKey:'cutStyle', descKey:'cutStyleDesc', price:'from 800 Br' },
+    { icon:'◐', titleKey:'colourBalayage', descKey:'colourDesc', price:'from 3,000 Br' },
+    { icon:'✦', titleKey:'makeup', descKey:'makeupDesc', price:'from 1,800 Br' },
+    { icon:'◌', titleKey:'treatments', descKey:'treatmentsDesc', price:'from 1,200 Br' },
+    { icon:'◈', titleKey:'extensions', descKey:'extensionsDesc', price:'from 5,500 Br' },
+  ];
+  const localTitles = {
+    en: { cutStyle:'Cut & Style', colourBalayage:'Colour & Balayage', makeup:'Makeup', treatments:'Treatments', extensions:'Extensions',
+          cutStyleDesc:'Precision cuts tailored to your face shape and lifestyle.',
+          colourDesc:'Sun-kissed balayage, bold colour, and everything between.',
+          makeupDesc:'Day, evening, and bridal makeup by our certified artists.',
+          treatmentsDesc:'Deep conditioning, keratin, and scalp care rituals.',
+          extensionsDesc:'Seamless tape-in and clip-in extensions for instant length.' },
+    am: { cutStyle:'መቁረጥ እና ስታይል', colourBalayage:'ቀለም እና ባላያጅ', makeup:'ሜካፕ', treatments:'ህክምናዎች', extensions:'ኤክስቴንሽን',
+          cutStyleDesc:'ለፊትዎ ቅርጽ የተዘጋጁ ትክክለኛ መቁረጦች።',
+          colourDesc:'ባላያጅ፣ ቀለም እና በመካከላቸው ያሉ ሁሉም።',
+          makeupDesc:'የቀን፣ የምሽት እና የሰርግ ሜካፕ በተመሰከረላቸው አርቲስቶቻችን።',
+          treatmentsDesc:'ጥልቅ ኮንዲሽን፣ ኬራቲን እና የቆዳ ራስ ስርዓት።',
+          extensionsDesc:'ለፈጣን ርዝመት ተፈጥሯዊ የሚመስሉ ኤክስቴንሽኖች።' },
+    om: { cutStyle:'Muruu fi Stayilii', colourBalayage:'Halluu fi Baalaayaajii', makeup:'Bareedina Fuula', treatments:'Yaalaa', extensions:'Diraa\'aa',
+          cutStyleDesc:'Muruu sirrii fuula keessaniif kan qophaa\'e.',
+          colourDesc:'Baalaayaajii, halluu fi waan hunda gidduu jiru.',
+          makeupDesc:'Bareedina fuula guyyaa, galgalaa fi cidhaa ogeessota keenyaan.',
+          treatmentsDesc:'Kondishinii gad-fagoo, keeraatinii fi kunuunsa qola mataa.',
+          extensionsDesc:'Dheerina ariifachiisaa kan rifeensa keessan walitti makamu.' },
+    ti: { cutStyle:'ምቕራጽን ስታይልን', colourBalayage:'ቀለምን ባላያጅን', makeup:'ሜካፕ', treatments:'ሕክምናታት', extensions:'ኤክስቴንሽን',
+          cutStyleDesc:'ናይ ገጽካ ቅርጺ ዝምልከት ቅኑዕ ቅርጻ።',
+          colourDesc:'ባላያጅ፣ ቀለምን ኩሉ ኣብ መንጎ ዘሎን።',
+          makeupDesc:'ናይ ቀትሪ፣ ምሸትን ናይ መርዓን ሜካፕ ብእተመስከረሎም ኣርቲስታት።',
+          treatmentsDesc:'ዓሚቕ ኮንዲሽን፣ ኬራቲንን ናይ ጸጉሪ መትከል ክንክን።',
+          extensionsDesc:'ኤክስቴንሽን ብኣጋ ንዝነውሕ ጸጉሪ።' },
+  };
+  const L = localTitles[lang] || localTitles.en;
+
+  return (
+    <section style={{ background:'#FAF6F0', padding:'96px 48px', fontFamily: getLangFontFamily(lang) }}>
+      <div style={{ maxWidth:1200, margin:'0 auto' }}>
+        <div style={{ textAlign:'center', marginBottom:56 }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#C49A7A', marginBottom:12 }}>{t('whatWeOffer')}</div>
+          <h2 style={{ fontFamily: getDisplayFontFamily(lang), fontSize:'clamp(28px,4vw,48px)', fontWeight:600, color:'#2C1810', letterSpacing:'-0.02em' }}>{t('servicesForVision')}</h2>
+        </div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))', gap:20 }}>
+          {services.map(s => (
+            <div key={s.titleKey} onClick={() => setPage('services')} style={{
+              background:'#fff', borderRadius:16, padding:'28px 24px', cursor:'pointer',
+              boxShadow:'0 2px 12px rgba(180,120,80,0.09)', transition:'all 220ms',
+              borderBottom:'2px solid transparent',
+            }}
+              onMouseEnter={e => { e.currentTarget.style.transform='translateY(-3px)'; e.currentTarget.style.boxShadow='0 8px 28px rgba(180,120,80,0.15)'; e.currentTarget.style.borderBottomColor='#C49A7A'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform=''; e.currentTarget.style.boxShadow='0 2px 12px rgba(180,120,80,0.09)'; e.currentTarget.style.borderBottomColor='transparent'; }}
+            >
+              <div style={{ width:44, height:44, background:'#F9EDE6', borderRadius:12, display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, marginBottom:16 }}>{s.icon}</div>
+              <div style={{ fontFamily: getDisplayFontFamily(lang), fontSize:18, fontWeight:500, color:'#2C1810', marginBottom:8 }}>{L[s.titleKey]}</div>
+              <div style={{ fontSize:14, color:'#8B6B5E', lineHeight:1.6, marginBottom:16 }}>{L[s.descKey]}</div>
+              <div style={{ fontSize:13, fontWeight:600, color:'#C49A7A' }}>{s.price}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ textAlign:'center', marginTop:40 }}>
+          <button onClick={() => setPage('booking')} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 36px', height:50, fontSize:14, fontWeight:600, cursor:'pointer', boxShadow:'0 2px 14px rgba(196,154,122,0.28)', fontFamily:'inherit' }}>
+            {t('bookAService')}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Stylist teaser ───────────────────────────────────────────
+const StylistTeaser = ({ setPage }) => {
+  const { t, lang } = useLang();
+  const stylists = [
+    { name:'Marie', role:'Colour Specialist', rating:5, photo:'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500&q=80&auto=format&fit=crop' },
+    { name:'Léa', role:'Cut & Style Expert', rating:5, photo:'https://images.unsplash.com/photo-1595867818082-083862f3d630?w=500&q=80&auto=format&fit=crop' },
+    { name:'Sofia', role:'Extensions Specialist', rating:5, photo:'https://images.unsplash.com/photo-1554519515-242161756769?w=500&q=80&auto=format&fit=crop' },
+    { name:'Camille', role:'Treatment & Scalp Care', rating:4, photo:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500&q=80&auto=format&fit=crop' },
+  ];
+
+  return (
+    <section style={{ background:'#F9EDE6', padding:'96px 48px', fontFamily: getLangFontFamily(lang) }}>
+      <div style={{ maxWidth:1200, margin:'0 auto' }}>
+        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-end', marginBottom:48, flexWrap:'wrap', gap:16 }}>
+          <div>
+            <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#C49A7A', marginBottom:10 }}>{t('theTeam')}</div>
+            <h2 style={{ fontFamily: getDisplayFontFamily(lang), fontSize:'clamp(26px,3.5vw,42px)', fontWeight:600, color:'#2C1810' }}>{t('meetTheHands')}<br/>{t('behindTheMagic')}</h2>
+          </div>
+          <button onClick={() => setPage('stylists')} style={{ background:'transparent', color:'#C49A7A', border:'1.5px solid #C49A7A', borderRadius:9999, padding:'0 24px', height:42, fontSize:13, fontWeight:600, cursor:'pointer', fontFamily:'inherit' }}>{t('viewAllStylists')}</button>
+        </div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))', gap:20 }}>
+          {stylists.map(s => (
+            <div key={s.name} onClick={() => setPage('stylists')} style={{
+              background:'#fff', borderRadius:16, overflow:'hidden', cursor:'pointer',
+              boxShadow:'0 2px 12px rgba(180,120,80,0.09)', transition:'all 220ms', textAlign:'center',
+            }}
+              onMouseEnter={e => { e.currentTarget.style.transform='translateY(-4px)'; e.currentTarget.style.boxShadow='0 8px 28px rgba(180,120,80,0.16)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform=''; e.currentTarget.style.boxShadow='0 2px 12px rgba(180,120,80,0.09)'; }}
+            >
+              <div style={{ height:200, backgroundImage:`url(${s.photo})`, backgroundSize:'cover', backgroundPosition:'center 25%' }}/>
+              <div style={{ padding:'16px 16px 20px' }}>
+                <div style={{ fontFamily: getDisplayFontFamily(lang), fontSize:16, fontWeight:500, color:'#2C1810', marginBottom:4 }}>{s.name}</div>
+                <div style={{ fontSize:12, color:'#A8907F', marginBottom:10 }}>{s.role}</div>
+                <div style={{ color:'#D4AF6E', fontSize:13, letterSpacing:2 }}>{'★'.repeat(s.rating)}{'☆'.repeat(5-s.rating)}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Product teaser ───────────────────────────────────────────
+const ProductTeaser = ({ setPage, addToCart }) => {
+  const { t, lang } = useLang();
+  const products = [
+    { name:'Silk Revival Shampoo', category:t('shampoo'), price:1200, oldPrice:1500, photo:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=80&auto=format&fit=crop', accent:'#C49A7A' },
+    { name:'Gold Repair Mask', category:t('treatments'), price:1800, photo:'https://images.unsplash.com/photo-1571875257727-256c39da42af?w=500&q=80&auto=format&fit=crop', accent:'#D4AF6E' },
+    { name:'Velvet Smooth Conditioner', category:'Conditioner', price:1100, photo:'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=500&q=80&auto=format&fit=crop', accent:'#A8907F' },
+    { name:'Volume Styling Spray', category:t('styling'), price:1400, photo:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80&auto=format&fit=crop', accent:'#C49A7A' },
+  ];
+
+  return (
+    <section style={{ background:'#FAF6F0', padding:'96px 48px', fontFamily: getLangFontFamily(lang) }}>
+      <div style={{ maxWidth:1200, margin:'0 auto' }}>
+        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-end', marginBottom:48, flexWrap:'wrap', gap:16 }}>
+          <div>
+            <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#D4AF6E', marginBottom:10 }}>{t('theShop')}</div>
+            <h2 style={{ fontFamily: getDisplayFontFamily(lang), fontSize:'clamp(26px,3.5vw,42px)', fontWeight:600, color:'#2C1810' }}>{t('stylistApproved')}<br/>{t('favourites')}</h2>
+          </div>
+          <button onClick={() => setPage('shop')} style={{ background:'transparent', color:'#C49A7A', border:'1.5px solid #C49A7A', borderRadius:9999, padding:'0 24px', height:42, fontSize:13, fontWeight:600, cursor:'pointer', fontFamily:'inherit' }}>{t('shopAll')}</button>
+        </div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:20 }}>
+          {products.map(p => (
+            <div key={p.name} style={{ background:'#fff', borderRadius:16, overflow:'hidden', boxShadow:'0 2px 12px rgba(180,120,80,0.09)', transition:'all 220ms' }}
+              onMouseEnter={e => { e.currentTarget.style.transform='translateY(-3px)'; e.currentTarget.style.boxShadow='0 8px 28px rgba(180,120,80,0.15)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform=''; e.currentTarget.style.boxShadow='0 2px 12px rgba(180,120,80,0.09)'; }}
+            >
+              <div style={{ height:130, backgroundImage:`url(${p.photo})`, backgroundSize:'cover', backgroundPosition:'center' }}/>
+              <div style={{ padding:16 }}>
+                <div style={{ fontSize:10, fontWeight:600, letterSpacing:'0.1em', textTransform:'uppercase', color:p.accent, marginBottom:4 }}>{p.category}</div>
+                <div style={{ fontFamily: getDisplayFontFamily(lang), fontSize:15, fontWeight:500, color:'#2C1810', marginBottom:10, lineHeight:1.3 }}>{p.name}</div>
+                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                  <div>
+                    <span style={{ fontSize:14, fontWeight:600, color:'#2C1810' }}>{formatBirr(p.price, lang)}</span>
+                    {p.oldPrice && <span style={{ fontSize:11, color:'#A8907F', textDecoration:'line-through', marginLeft:6 }}>{formatBirr(p.oldPrice, lang)}</span>}
+                  </div>
+                  <button onClick={() => addToCart({...p, id: p.name})} style={{ width:32, height:32, borderRadius:9999, background:'#C49A7A', border:'none', color:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', fontSize:18, fontWeight:300, transition:'all 150ms' }}
+                    onMouseEnter={e => e.currentTarget.style.background='#A8784E'}
+                    onMouseLeave={e => e.currentTarget.style.background='#C49A7A'}
+                  >+</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Testimonial ──────────────────────────────────────────────
+const TestimonialSection = () => {
+  const { t, lang } = useLang();
+  return (
+    <section style={{ background:'#2C1810', padding:'80px 48px', textAlign:'center', fontFamily: getLangFontFamily(lang) }}>
+      <div style={{ maxWidth:700, margin:'0 auto' }}>
+        <div style={{ color:'#D4AF6E', fontSize:40, fontFamily: getDisplayFontFamily(lang), marginBottom:8, lineHeight:1 }}>"</div>
+        <p style={{ fontFamily: lang==='en' ? "'Cormorant Garamond',serif" : getLangFontFamily(lang), fontStyle: lang==='en'?'italic':'normal', fontSize:'clamp(18px,2.6vw,28px)', fontWeight:300, color:'#FFFDF9', lineHeight:1.6, marginBottom:24 }}>
+          {t('testimonialQuote')}
+        </p>
+        <div style={{ fontSize:13, fontWeight:500, color:'rgba(255,253,249,0.5)', letterSpacing:'0.08em' }}>{t('testimonialAuthor')}</div>
+        <div style={{ marginTop:16, color:'#D4AF6E', fontSize:16, letterSpacing:3 }}>★★★★★</div>
+      </div>
+    </section>
+  );
+};
+
+// ── Inspiration Gallery ──────────────────────────────────────
+const InspirationGallery = () => {
+  const { t, lang } = useLang();
+  const photos = [
+    'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1605980776566-0486c3ac7617?w=800&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1595867818082-083862f3d630?w=800&q=80&auto=format&fit=crop',
+  ];
+  return (
+    <section style={{ background:'#FAF6F0', padding:'96px 48px', fontFamily: getLangFontFamily(lang) }}>
+      <div style={{ maxWidth:1200, margin:'0 auto' }}>
+        <div style={{ textAlign:'center', marginBottom:48 }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#C49A7A', marginBottom:12 }}>{t('inspirationGallery')}</div>
+          <h2 style={{ fontFamily: getDisplayFontFamily(lang), fontSize:'clamp(28px,4vw,48px)', fontWeight:600, color:'#2C1810', letterSpacing:'-0.02em' }}>{t('looksWeveCreated')}</h2>
+        </div>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gridTemplateRows:'repeat(2, 240px)', gap:12 }}>
+          {photos.map((p,i) => (
+            <div key={i} style={{
+              backgroundImage:`url(${p})`, backgroundSize:'cover', backgroundPosition:'center',
+              borderRadius:12, overflow:'hidden', cursor:'pointer', transition:'all 300ms',
+              gridColumn: i===0?'span 2':'auto', gridRow: i===0?'span 2':'auto',
+            }}
+              onMouseEnter={e => e.currentTarget.style.transform='scale(1.02)'}
+              onMouseLeave={e => e.currentTarget.style.transform=''}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+Object.assign(window, { Hero, ServicesSection, StylistTeaser, ProductTeaser, TestimonialSection, InspirationGallery });
+
+</script>
+
+<!-- BookingFlow.jsx -->
+<script type="text/babel">
+// BookingFlow.jsx — Appointment booking with Ethiopian dates/times + cash on arrival
+function BookingFlow({ setPage }) {
+  const [step, setStep] = React.useState(1);
+  const [booking, setBooking] = React.useState({ stylist: null, service: null, date: null, time: null, name: '', email: '', phone: '' });
+  const [confirmed, setConfirmed] = React.useState(false);
+  const { t, lang } = useLang();
+
+  const fontFamily = getLangFontFamily(lang);
+  const displayFont = getDisplayFontFamily(lang);
+
+  const stylists = [
+    { id:1, name:'Marie', role:t('stylist')+' · Colour', rating:5, photo:'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=80&auto=format&fit=crop' },
+    { id:2, name:'Léa', role:t('stylist')+' · Cut', rating:5, photo:'https://images.unsplash.com/photo-1595867818082-083862f3d630?w=400&q=80&auto=format&fit=crop' },
+    { id:3, name:'Sofia', role:t('stylist')+' · Extensions', rating:5, photo:'https://images.unsplash.com/photo-1554519515-242161756769?w=400&q=80&auto=format&fit=crop' },
+    { id:4, name:'Camille', role:t('stylist')+' · Treatment', rating:4, photo:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&q=80&auto=format&fit=crop' },
+    { id:0, name: lang==='en'?'Any Available':lang==='am'?'ማንኛውም':lang==='ti'?'ዝኾነ ይኹን':'Kan jiru', role: lang==='en'?'Best match':lang==='am'?'ምርጥ':lang==='ti'?'ዝበለጸ':'Kan jiru', rating:null, initials:'?', bg:'linear-gradient(160deg,#EDE0D6,#C4B0A4)' },
+  ];
+
+  const services = [
+    { id:1, name:'Haircut & Blowdry', duration:'60 min', price:800 },
+    { id:2, name:'Balayage', duration:'180 min', price:5500 },
+    { id:3, name:'Full Colour', duration:'120 min', price:3500 },
+    { id:4, name:'Deep Treatment', duration:'45 min', price:1500 },
+    { id:5, name:'Highlights', duration:'150 min', price:4200 },
+    { id:6, name:'Makeup — Day Look', duration:'45 min', price:1800 },
+    { id:7, name:'Makeup — Evening / Glam', duration:'60 min', price:2500 },
+    { id:8, name:'Bridal Makeup', duration:'90 min', price:5500 },
+    { id:9, name:'Extensions Consultation', duration:'30 min', price:0 },
+  ];
+
+  // Next 7 days in Ethiopian calendar
+  const dates = React.useMemo(() => {
+    const arr = [];
+    const today = new Date();
+    for (let i = 1; i <= 7; i++) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + i);
+      arr.push({ greg: d, label: formatEthDate(d, lang) });
+    }
+    return arr;
+  }, [lang]);
+
+  // Ethiopian time slots (Eth hour = Greg hour - 6, morning starts at 1 Eth = 7 AM Greg)
+  const times = [
+    { greg:9, label: toEthTime(9, lang) },   // 3:00 morning
+    { greg:10, label: toEthTime(10, lang) }, // 4:00 morning
+    { greg:11, label: toEthTime(11, lang) }, // 5:00 morning
+    { greg:14, label: toEthTime(14, lang) }, // 8:00 afternoon
+    { greg:15, label: toEthTime(15, lang) }, // 9:00 afternoon
+    { greg:16, label: toEthTime(16, lang) }, // 10:00 afternoon
+    { greg:17, label: toEthTime(17, lang) }, // 11:00 afternoon
+  ];
+
+  const steps = [t('stepStylist'), t('stepService'), t('stepDateTime'), t('stepDetails')];
+  const totalSteps = 4;
+
+  const inp = (label, key, type='text', placeholder='') => (
+    <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
+      <label style={{ fontSize:12, fontWeight:500, color:'#6B4A3C', letterSpacing:'0.04em' }}>{label}</label>
+      <input type={type} placeholder={placeholder} value={booking[key]} onChange={e => setBooking(b => ({...b, [key]:e.target.value}))} style={{
+        padding:'11px 14px', border:'1.5px solid #DDD0C8', borderRadius:10, fontSize:14, color:'#2C1810',
+        fontFamily, outline:'none', background:'#fff', width:'100%',
+      }}
+        onFocus={e => e.target.style.borderColor='#C49A7A'}
+        onBlur={e => e.target.style.borderColor='#DDD0C8'}
+      />
+    </div>
+  );
+
+  // ─── Confirmed
+  if (confirmed) return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', display:'flex', alignItems:'center', justifyContent:'center', padding:'140px 24px 80px', fontFamily }}>
+      <div style={{ background:'#fff', borderRadius:24, padding:'56px 48px', maxWidth:520, width:'100%', textAlign:'center', boxShadow:'0 8px 40px rgba(140,80,40,0.12)' }}>
+        <div style={{ width:64, height:64, background:'#EDF5F0', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 24px' }}>
+          <svg width="28" height="28" fill="none" stroke="#5A8A6A" strokeWidth="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 style={{ fontFamily:displayFont, fontSize:28, fontWeight:600, color:'#2C1810', marginBottom:12 }}>{t('youreSet')}</h2>
+        <p style={{ fontSize:15, color:'#8B6B5E', lineHeight:1.6, marginBottom:6 }}>{t('appointmentConfirmed')}</p>
+        <p style={{ fontSize:14, color:'#A8907F', marginBottom:24 }}>{booking.date} · {booking.time}</p>
+        <div style={{ background:'#F9EDE6', borderRadius:12, padding:'16px 20px', marginBottom:20, textAlign:'left' }}>
+          <div style={{ fontSize:12, fontWeight:600, letterSpacing:'0.1em', textTransform:'uppercase', color:'#C49A7A', marginBottom:8 }}>{t('bookingSummary')}</div>
+          <div style={{ fontSize:14, color:'#4A2D22', lineHeight:2 }}>
+            <div>{t('stylist')}: <strong>{booking.stylist?.name}</strong></div>
+            <div>{t('service')}: <strong>{booking.service?.name}</strong></div>
+            <div>{t('duration')}: {booking.service?.duration}</div>
+            <div>{t('total')}: <strong>{booking.service?.price === 0 ? t('free') : formatBirr(booking.service?.price, lang)}</strong></div>
+          </div>
+        </div>
+        {/* Cash payment notice */}
+        <div style={{ background:'#FDF9EF', border:'1.5px solid #EDD896', borderRadius:12, padding:'14px 18px', marginBottom:24, display:'flex', alignItems:'center', gap:12, textAlign:'left' }}>
+          <div style={{ width:36, height:36, background:'#D4AF6E', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+            <svg width="18" height="18" fill="none" stroke="#fff" strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </div>
+          <div style={{ fontSize:13, color:'#8A6010', lineHeight:1.5 }}>
+            <strong>{t('paymentCashOnArrival')}</strong><br/>
+            {t('payAtSalon')}
+          </div>
+        </div>
+        <p style={{ fontSize:12, color:'#A8907F', marginBottom:20 }}>{t('confirmationSent')} {booking.email}</p>
+        <button onClick={() => { setPage('home'); setConfirmed(false); setStep(1); setBooking({ stylist:null, service:null, date:null, time:null, name:'', email:'', phone:'' }); }} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 36px', height:48, fontSize:14, fontWeight:600, cursor:'pointer', width:'100%', fontFamily:'inherit' }}>
+          {t('backToHome')}
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', paddingTop:72, fontFamily }}>
+      {/* Header */}
+      <div style={{ background:'#fff', borderBottom:'1px solid #EDE0D6', padding:'32px 48px 0' }}>
+        <div style={{ maxWidth:800, margin:'0 auto' }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.2em', textTransform:'uppercase', color:'#C49A7A', marginBottom:8 }}>{t('appointmentBooking')}</div>
+          <h1 style={{ fontFamily:displayFont, fontSize:32, fontWeight:600, color:'#2C1810', marginBottom:24 }}>{t('bookYourVisit')}</h1>
+          <div style={{ display:'flex', gap:0 }}>
+            {steps.map((s,i) => (
+              <div key={i} style={{ flex:1, display:'flex', flexDirection:'column', gap:8, position:'relative' }}>
+                <div style={{ display:'flex', alignItems:'center' }}>
+                  <div style={{ width:28, height:28, borderRadius:'50%', background: step>i+1?'#C49A7A': step===i+1?'#C49A7A':'#EDE0D6', color: step>=i+1?'#fff':'#A8907F', display:'flex', alignItems:'center', justifyContent:'center', fontSize:12, fontWeight:600, flexShrink:0, transition:'all 300ms' }}>
+                    {step>i+1 ? <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> : i+1}
+                  </div>
+                  {i < steps.length-1 && <div style={{ flex:1, height:2, background: step>i+1?'#C49A7A':'#EDE0D6', transition:'background 300ms' }}/>}
+                </div>
+                <div style={{ fontSize:11, fontWeight: step===i+1?600:400, color: step===i+1?'#C49A7A': step>i+1?'#6B4A3C':'#A8907F', paddingBottom:12 }}>{s}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth:800, margin:'0 auto', padding:'40px 48px' }}>
+
+        {/* Step 1: Stylist */}
+        {step===1 && (
+          <div>
+            <h3 style={{ fontFamily:displayFont, fontSize:22, fontWeight:500, color:'#2C1810', marginBottom:6 }}>{t('whoToSee')}</h3>
+            <p style={{ fontSize:14, color:'#8B6B5E', marginBottom:24 }}>{t('selectStylist')}</p>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(150px,1fr))', gap:14 }}>
+              {stylists.map(s => (
+                <div key={s.id} onClick={() => setBooking(b => ({...b, stylist:s}))} style={{
+                  background:'#fff', borderRadius:16, overflow:'hidden', cursor:'pointer', textAlign:'center',
+                  border: booking.stylist?.id===s.id ? '2px solid #C49A7A' : '2px solid transparent',
+                  boxShadow: booking.stylist?.id===s.id ? '0 4px 20px rgba(196,154,122,0.2)' : '0 2px 10px rgba(180,120,80,0.08)',
+                  transition:'all 180ms',
+                }}>
+                  {s.photo ? <div style={{ height:120, backgroundImage:`url(${s.photo})`, backgroundSize:'cover', backgroundPosition:'center 25%' }}/>
+                    : <div style={{ height:120, background:s.bg, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:displayFont, fontSize:36, color:'rgba(255,253,249,0.9)' }}>{s.initials}</div>}
+                  <div style={{ padding:'12px 10px 14px' }}>
+                    <div style={{ fontFamily:displayFont, fontSize:14, fontWeight:500, color:'#2C1810', marginBottom:3 }}>{s.name}</div>
+                    <div style={{ fontSize:11, color:'#A8907F' }}>{s.role}</div>
+                    {s.rating && <div style={{ color:'#D4AF6E', fontSize:11, marginTop:6, letterSpacing:2 }}>{'★'.repeat(s.rating)}</div>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Step 2: Service */}
+        {step===2 && (
+          <div>
+            <h3 style={{ fontFamily:displayFont, fontSize:22, fontWeight:500, color:'#2C1810', marginBottom:6 }}>{t('whatService')}</h3>
+            <p style={{ fontSize:14, color:'#8B6B5E', marginBottom:24 }}>{t('chooseFromRange')}</p>
+            <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
+              {services.map(s => (
+                <div key={s.id} onClick={() => setBooking(b => ({...b, service:s}))} style={{
+                  background:'#fff', borderRadius:14, padding:'16px 20px', cursor:'pointer', display:'flex', justifyContent:'space-between', alignItems:'center',
+                  border: booking.service?.id===s.id ? '2px solid #C49A7A' : '2px solid transparent',
+                  boxShadow: booking.service?.id===s.id ? '0 4px 20px rgba(196,154,122,0.18)' : '0 2px 8px rgba(180,120,80,0.07)',
+                  transition:'all 180ms',
+                }}>
+                  <div>
+                    <div style={{ fontSize:15, fontWeight:500, color:'#2C1810', marginBottom:3 }}>{s.name}</div>
+                    <div style={{ fontSize:12, color:'#A8907F' }}>{s.duration}</div>
+                  </div>
+                  <div style={{ fontSize:15, fontWeight:600, color: booking.service?.id===s.id?'#C49A7A':'#2C1810' }}>{s.price===0?t('free'):formatBirr(s.price, lang)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Step 3: Date & Time */}
+        {step===3 && (
+          <div>
+            <h3 style={{ fontFamily:displayFont, fontSize:22, fontWeight:500, color:'#2C1810', marginBottom:6 }}>{t('whenWorks')}</h3>
+            <p style={{ fontSize:14, color:'#8B6B5E', marginBottom:24 }}>{t('chooseDateTime')}</p>
+
+            {/* Calendar note */}
+            <div style={{ background:'#F9EDE6', borderRadius:10, padding:'10px 14px', marginBottom:20, fontSize:12, color:'#A8784E', display:'flex', alignItems:'center', gap:8 }}>
+              <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              {lang==='am' ? 'ቀናት በኢትዮጵያ ካሌንደር ይታያሉ' : lang==='ti' ? 'ዕለታት ብኢትዮጵያ ካሌንደር' : lang==='om' ? 'Guyyoonni Kaalandera Itoophiyaatiin' : 'Dates shown in Ethiopian calendar'}
+            </div>
+
+            <div style={{ marginBottom:28 }}>
+              <div style={{ fontSize:12, fontWeight:600, letterSpacing:'0.1em', textTransform:'uppercase', color:'#A8907F', marginBottom:12 }}>{t('selectDate')}</div>
+              <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
+                {dates.map(d => (
+                  <button key={d.label} onClick={() => setBooking(b => ({...b, date:d.label}))} style={{
+                    padding:'10px 16px', borderRadius:14, fontSize:13, fontWeight:500, cursor:'pointer', transition:'all 150ms',
+                    background: booking.date===d.label ? '#C49A7A' : '#fff',
+                    color: booking.date===d.label ? '#FFFDF9' : '#4A2D22',
+                    border: booking.date===d.label ? '1.5px solid #C49A7A' : '1.5px solid #DDD0C8',
+                    fontFamily:'inherit',
+                  }}>{d.label}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div style={{ fontSize:12, fontWeight:600, letterSpacing:'0.1em', textTransform:'uppercase', color:'#A8907F', marginBottom:12 }}>{t('selectTime')}</div>
+              <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
+                {times.map(tm => (
+                  <button key={tm.label} onClick={() => setBooking(b => ({...b, time:tm.label}))} style={{
+                    padding:'8px 16px', borderRadius:9999, fontSize:13, fontWeight:500, cursor:'pointer', transition:'all 150ms',
+                    background: booking.time===tm.label ? '#C49A7A' : '#fff',
+                    color: booking.time===tm.label ? '#FFFDF9' : '#4A2D22',
+                    border: booking.time===tm.label ? '1.5px solid #C49A7A' : '1.5px solid #DDD0C8',
+                    fontFamily:'inherit',
+                  }}>{tm.label}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Step 4: Details */}
+        {step===4 && (
+          <div>
+            <h3 style={{ fontFamily:displayFont, fontSize:22, fontWeight:500, color:'#2C1810', marginBottom:6 }}>{t('yourDetails')}</h3>
+            <p style={{ fontSize:14, color:'#8B6B5E', marginBottom:24 }}>{t('almostThere')}</p>
+            <div style={{ background:'#fff', borderRadius:16, padding:24, boxShadow:'0 2px 12px rgba(180,120,80,0.08)', display:'flex', flexDirection:'column', gap:16 }}>
+              {inp(t('fullName'), 'name', 'text', lang==='am'?'ዮናስ ተስፋዬ':lang==='ti'?'ዮሃንስ ተስፋይ':lang==='om'?'Tolasaa Hayyuu':'Hiwot Tadesse')}
+              {inp(t('email'), 'email', 'email', 'you@email.com')}
+              {inp(t('phone'), 'phone', 'tel', PHONE_PLACEHOLDER)}
+              <div style={{ marginTop:4 }}>
+                <label style={{ fontSize:12, fontWeight:500, color:'#6B4A3C', letterSpacing:'0.04em', display:'block', marginBottom:6 }}>{t('specialRequests')}</label>
+                <textarea placeholder={t('specialRequestsPh')} style={{ padding:'11px 14px', border:'1.5px solid #DDD0C8', borderRadius:10, fontSize:14, color:'#2C1810', fontFamily:'inherit', outline:'none', background:'#fff', width:'100%', height:80, resize:'none', lineHeight:1.5 }}/>
+              </div>
+            </div>
+
+            {/* Payment Method — Cash on Arrival */}
+            <div style={{ marginTop:20 }}>
+              <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.12em', textTransform:'uppercase', color:'#A8907F', marginBottom:10 }}>{t('paymentMethod')}</div>
+              <div style={{ background:'#fff', borderRadius:14, padding:18, border:'2px solid #C49A7A', boxShadow:'0 4px 16px rgba(196,154,122,0.15)', display:'flex', alignItems:'center', gap:14 }}>
+                <div style={{ width:44, height:44, background:'#FDF9EF', borderRadius:12, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                  <svg width="22" height="22" fill="none" stroke="#D4AF6E" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </div>
+                <div style={{ flex:1 }}>
+                  <div style={{ fontSize:15, fontWeight:600, color:'#2C1810', marginBottom:2 }}>{t('paymentCashOnArrival')}</div>
+                  <div style={{ fontSize:12, color:'#8B6B5E' }}>{t('paymentCashNote')}</div>
+                </div>
+                <svg width="20" height="20" fill="none" stroke="#C49A7A" strokeWidth="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+            </div>
+
+            {/* Summary */}
+            <div style={{ background:'#F9EDE6', borderRadius:14, padding:'16px 20px', marginTop:20 }}>
+              <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.12em', textTransform:'uppercase', color:'#C49A7A', marginBottom:10 }}>{t('bookingSummary')}</div>
+              <div style={{ fontSize:14, color:'#4A2D22', lineHeight:2.2 }}>
+                {booking.stylist && <div>{t('stylist')}: <strong>{booking.stylist.name}</strong></div>}
+                {booking.service && <div>{t('service')}: <strong>{booking.service.name}</strong> · {booking.service.duration}</div>}
+                {booking.date && <div>{t('date')}: <strong>{booking.date}</strong></div>}
+                {booking.time && <div>{t('time')}: <strong>{booking.time}</strong></div>}
+                {booking.service && <div>{t('total')}: <strong style={{ color:'#C49A7A' }}>{booking.service.price === 0 ? t('free') : formatBirr(booking.service.price, lang)}</strong></div>}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Nav buttons */}
+        <div style={{ display:'flex', justifyContent:'space-between', marginTop:36 }}>
+          <button onClick={() => step>1 ? setStep(s=>s-1) : setPage('home')} style={{ background:'transparent', color:'#6B4A3C', border:'1.5px solid #DDD0C8', borderRadius:9999, padding:'0 28px', height:46, fontSize:14, fontWeight:500, cursor:'pointer', fontFamily:'inherit' }}>
+            {step===1 ? t('cancel') : `← ${t('back')}`}
+          </button>
+          <button onClick={async () => {
+            if (step < totalSteps) setStep(s=>s+1);
+            else {
+              // Save appointment to backend (silently — falls back gracefully)
+              try {
+                await fetch('admin/api.php?action=appointment_create', {
+                  method:'POST',
+                  headers:{'Content-Type':'application/json'},
+                  body: JSON.stringify({
+                    name: booking.name, email: booking.email, phone: booking.phone,
+                    stylist: booking.stylist?.name || '',
+                    service: booking.service?.name || '',
+                    duration: booking.service?.duration || '',
+                    price: booking.service?.price || 0,
+                    date: booking.date || '',
+                    time: booking.time || '',
+                    lang,
+                  }),
+                });
+              } catch (e) { /* offline / no backend — that's OK */ }
+              setConfirmed(true);
+            }
+          }} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 36px', height:46, fontSize:14, fontWeight:600, cursor:'pointer', boxShadow:'0 2px 14px rgba(196,154,122,0.28)', fontFamily:'inherit' }}>
+            {step < totalSteps ? `${t('continueBtn')} →` : t('confirmBooking')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+Object.assign(window, { BookingFlow });
+
+</script>
+
+<!-- Shop.jsx -->
+<script type="text/babel">
+// Shop.jsx — Product shop, loads products from /products.json (admin-editable)
+
+// Fallback used if products.json hasn't been deployed yet (e.g. local dev without backend)
+const SHOP_FALLBACK_PRODUCTS = [
+  // Human Hair Extensions
+  { id:101, name:'Human Hair · 12" Bob Length', category:'Hair Extensions', price:3500, tag:'Bestseller', photo:'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'12 inches · 100g · 100% Remy human hair · Clip-in set, natural black.' },
+  { id:102, name:'Human Hair · 14" Shoulder Length', category:'Hair Extensions', price:4200, photo:'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'14 inches · 100g · 100% Remy human hair · Clip-in, natural black or dark brown.' },
+  { id:103, name:'Human Hair · 16" Mid-Length', category:'Hair Extensions', price:5200, photo:'https://images.unsplash.com/photo-1554519515-242161756769?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'16 inches · 120g · 100% Remy human hair · Best for natural blends.' },
+  { id:104, name:'Human Hair · 18" Long', category:'Hair Extensions', price:6500, tag:'Bestseller', photo:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'18 inches · 120g · Most popular length · Silky, double-wefted.' },
+  { id:105, name:'Human Hair · 20" Extra Long', category:'Hair Extensions', price:7800, photo:'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'20 inches · 140g · Premium length · Lustrous shine, heat-friendly.' },
+  { id:106, name:'Human Hair · 22" Runway Length', category:'Hair Extensions', price:9500, tag:'New', photo:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'22 inches · 160g · Premium grade · Dramatic length for events.' },
+  { id:107, name:'Human Hair · 24" Maximum Length', category:'Hair Extensions', price:11500, photo:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'24 inches · 180g · Maximum length · Highest grade Remy.' },
+  { id:108, name:'Human Hair · Curly 16"', category:'Hair Extensions', price:6200, photo:'https://images.unsplash.com/photo-1605980776566-0486c3ac7617?w=600&q=80&auto=format&fit=crop', accent:'#8A5C35', desc:'16 inches · 130g · Natural curl pattern · 3B-4A texture available.' },
+  // Hair Care
+  { id:1, name:'Silk Revival Shampoo', category:'Shampoo', price:1200, oldPrice:1500, tag:'Sale', photo:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80&auto=format&fit=crop', accent:'#C49A7A', desc:'Gently cleanses while restoring moisture and shine.' },
+  { id:2, name:'Gold Repair Mask', category:'Treatment', price:1800, tag:'Best Seller', photo:'https://images.unsplash.com/photo-1571875257727-256c39da42af?w=600&q=80&auto=format&fit=crop', accent:'#D4AF6E', desc:'Intensive repair for dry or damaged hair.' },
+  { id:3, name:'Velvet Smooth Conditioner', category:'Conditioner', price:1100, photo:'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=600&q=80&auto=format&fit=crop', accent:'#A8907F', desc:'Detangles and softens for a silky finish.' },
+  { id:4, name:'Volume Styling Spray', category:'Styling', price:1400, tag:'New', photo:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80&auto=format&fit=crop', accent:'#C49A7A', desc:'Adds body and hold without stiffness.' },
+  { id:5, name:'Scalp Serum', category:'Treatment', price:2400, photo:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80&auto=format&fit=crop', accent:'#5A8A6A', desc:'Nourishes the scalp to promote healthy growth.' },
+  { id:6, name:'Heat Protect Spray', category:'Styling', price:1300, photo:'https://images.unsplash.com/photo-1599751449128-eb7249c3d6b1?w=600&q=80&auto=format&fit=crop', accent:'#C49A7A', desc:'Shields hair from heat up to 230°C.' },
+  { id:7, name:'Deep Cleanse Shampoo', category:'Shampoo', price:1000, photo:'https://images.unsplash.com/photo-1626015449304-9a8c2dc89c3e?w=600&q=80&auto=format&fit=crop', accent:'#C49A7A', desc:'Removes build-up and resets the scalp.' },
+  { id:8, name:'Curl Defining Cream', category:'Styling', price:1600, tag:'New', photo:'https://images.unsplash.com/photo-1611080541599-8c6dbde6ed28?w=600&q=80&auto=format&fit=crop', accent:'#C49A7A', desc:'Enhances natural curl pattern with frizz control.' },
+];
+
+function Shop({ addToCart, cartItems }) {
+  const [filter, setFilter] = React.useState('All');
+  const [added, setAdded] = React.useState({});
+  const [products, setProducts] = React.useState(SHOP_FALLBACK_PRODUCTS);
+  const { t, lang } = useLang();
+
+  const categories = [
+    { id:'All', label:t('allCategories') },
+    { id:'Hair Extensions', label: lang==='am'?'የጸጉር ኤክስቴንሽን':lang==='ti'?'ናይ ጸጉሪ ኤክስቴንሽን':lang==='om'?'Diraa\'aa Rifeensaa':'Hair Extensions' },
+    { id:'Shampoo', label:t('shampoo') },
+    { id:'Conditioner', label: lang==='am'?'ኮንዲሽነር':lang==='ti'?'ኮንዲሽነር':lang==='om'?'Kondishinii':'Conditioner' },
+    { id:'Treatment', label:t('treatments') },
+    { id:'Styling', label:t('styling') },
+  ];
+
+  // Load products from products.json (admin-managed). Falls back to inline list above.
+  React.useEffect(() => {
+    fetch('products.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => { if (Array.isArray(data) && data.length) setProducts(data); })
+      .catch(() => {/* keep fallback */});
+  }, []);
+
+  const filtered = filter==='All' ? products : products.filter(p => p.category===filter);
+  const handleAdd = (p) => {
+    addToCart(p);
+    setAdded(a => ({...a, [p.id]: true}));
+    setTimeout(() => setAdded(a => ({...a, [p.id]: false})), 1200);
+  };
+
+  const fontFamily = getLangFontFamily(lang);
+  const displayFont = getDisplayFontFamily(lang);
+
+  return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', paddingTop:72, fontFamily }}>
+      <div style={{ background:'#2C1810', padding:'52px 48px 40px' }}>
+        <div style={{ maxWidth:1200, margin:'0 auto' }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#D4AF6E', marginBottom:10 }}>{t('theShop')}</div>
+          <h1 style={{ fontFamily:displayFont, fontSize:'clamp(28px,4vw,52px)', fontWeight:700, color:'#FFFDF9', letterSpacing:'-0.02em', marginBottom:12 }}>
+            {t('stylistApprovedHair')}
+          </h1>
+          <p style={{ fontSize:15, color:'rgba(255,253,249,0.65)', maxWidth:520, lineHeight:1.6 }}>
+            {t('everyProduct')}
+          </p>
+        </div>
+      </div>
+
+      <div style={{ maxWidth:1200, margin:'0 auto', padding:'40px 48px' }}>
+        <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginBottom:36, alignItems:'center' }}>
+          {categories.map(c => (
+            <button key={c.id} onClick={() => setFilter(c.id)} style={{
+              padding:'7px 18px', borderRadius:9999, fontSize:13, fontWeight:500, cursor:'pointer', transition:'all 150ms',
+              background: filter===c.id ? '#C49A7A' : '#fff',
+              color: filter===c.id ? '#FFFDF9' : '#6B4A3C',
+              border: filter===c.id ? '1.5px solid #C49A7A' : '1.5px solid #DDD0C8',
+              fontFamily:'inherit',
+            }}>{c.label}</button>
+          ))}
+          {cartItems.length > 0 && (
+            <div style={{ marginLeft:'auto', display:'flex', alignItems:'center', gap:8, background:'#FDF4EF', borderRadius:9999, padding:'7px 16px', fontSize:13, color:'#A8784E', fontWeight:500 }}>
+              <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              {cartItems.length} {cartItems.length===1 ? t('itemInCart') : t('itemsInCart')}
+            </div>
+          )}
+        </div>
+
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))', gap:20 }}>
+          {filtered.map(p => (
+            <div key={p.id} style={{ background:'#fff', borderRadius:16, overflow:'hidden', boxShadow:'0 2px 12px rgba(180,120,80,0.09)', transition:'all 220ms', display:'flex', flexDirection:'column' }}
+              onMouseEnter={e => { e.currentTarget.style.transform='translateY(-3px)'; e.currentTarget.style.boxShadow='0 8px 28px rgba(180,120,80,0.15)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform=''; e.currentTarget.style.boxShadow='0 2px 12px rgba(180,120,80,0.09)'; }}
+            >
+              <div style={{ height:150, backgroundImage:`url(${p.photo})`, backgroundSize:'cover', backgroundPosition:'center', position:'relative' }}>
+                {p.tag && <span style={{ position:'absolute', top:12, left:12, padding:'3px 10px', borderRadius:9999, fontSize:10, fontWeight:700, letterSpacing:'0.08em', textTransform:'uppercase', background: p.tag==='Sale'?'#C45050': p.tag==='New'?'#2C1810':'#D4AF6E', color: p.tag==='Best Seller'?'#2C1810':'#fff' }}>{p.tag}</span>}
+              </div>
+              <div style={{ padding:'16px 18px 18px', flex:1, display:'flex', flexDirection:'column' }}>
+                <div style={{ fontSize:10, fontWeight:600, letterSpacing:'0.12em', textTransform:'uppercase', color:p.accent, marginBottom:5 }}>{p.category}</div>
+                <div style={{ fontFamily:displayFont, fontSize:16, fontWeight:500, color:'#2C1810', marginBottom:8, lineHeight:1.3 }}>{p.name}</div>
+                <div style={{ fontSize:13, color:'#8B6B5E', lineHeight:1.55, marginBottom:14, flex:1 }}>{p.desc}</div>
+                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                  <div>
+                    <span style={{ fontSize:15, fontWeight:600, color:'#2C1810' }}>{formatBirr(p.price, lang)}</span>
+                    {p.oldPrice && <span style={{ fontSize:12, color:'#A8907F', textDecoration:'line-through', marginLeft:6 }}>{formatBirr(p.oldPrice, lang)}</span>}
+                  </div>
+                  <button onClick={() => handleAdd(p)} style={{
+                    padding:'8px 14px', borderRadius:9999, fontSize:12, fontWeight:600, cursor:'pointer', border:'none', transition:'all 180ms',
+                    background: added[p.id] ? '#5A8A6A' : '#C49A7A',
+                    color:'#FFFDF9', fontFamily:'inherit', whiteSpace:'nowrap',
+                  }}>
+                    {added[p.id] ? t('added') : t('addToCart')}
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+Object.assign(window, { Shop });
+
+</script>
+
+<!-- Cart.jsx -->
+<script type="text/babel">
+// Cart.jsx — Shopping cart + checkout (cash on delivery, Addis Ababa)
+function Cart({ setPage, cartItems, setCartItems }) {
+  const [step, setStep] = React.useState('cart');
+  const [form, setForm] = React.useState({ name:'', email:'', phone:'', address:'', city:'Addis Ababa', kebele:'' });
+  const { t, lang } = useLang();
+  const fontFamily = getLangFontFamily(lang);
+  const displayFont = getDisplayFontFamily(lang);
+
+  const grouped = cartItems.reduce((acc, it) => {
+    const ex = acc.find(x => x.id===it.id);
+    if (ex) ex.qty++; else acc.push({ ...it, qty:1 });
+    return acc;
+  }, []);
+
+  const subtotal = grouped.reduce((s,p) => s + p.price * p.qty, 0);
+  const shipping = subtotal > 5000 ? 0 : 200;
+  const tax = Math.round(subtotal * 0.15);
+  const total = subtotal + shipping + tax;
+
+  const updateQty = (id, delta) => {
+    if (delta > 0) setCartItems(prev => [...prev, grouped.find(g => g.id===id)]);
+    else {
+      const idx = cartItems.findIndex(i => i.id===id);
+      if (idx >= 0) { const copy = [...cartItems]; copy.splice(idx,1); setCartItems(copy); }
+    }
+  };
+  const removeAll = (id) => setCartItems(prev => prev.filter(i => i.id !== id));
+
+  const inp = (label, key, placeholder='', type='text') => (
+    <div style={{ display:'flex', flexDirection:'column', gap:6, flex:1, minWidth:140 }}>
+      <label style={{ fontSize:12, fontWeight:500, color:'#6B4A3C', letterSpacing:'0.04em' }}>{label}</label>
+      <input type={type} placeholder={placeholder} value={form[key]} onChange={e => setForm(f => ({...f, [key]:e.target.value}))} style={{
+        padding:'11px 14px', border:'1.5px solid #DDD0C8', borderRadius:10, fontSize:14, color:'#2C1810',
+        fontFamily, outline:'none', background:'#fff', width:'100%',
+      }}
+        onFocus={e => e.target.style.borderColor='#C49A7A'}
+        onBlur={e => e.target.style.borderColor='#DDD0C8'}
+      />
+    </div>
+  );
+
+  if (step==='confirmed') return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', display:'flex', alignItems:'center', justifyContent:'center', padding:'140px 24px 80px', fontFamily }}>
+      <div style={{ background:'#fff', borderRadius:24, padding:'56px 48px', maxWidth:520, width:'100%', textAlign:'center', boxShadow:'0 8px 40px rgba(140,80,40,0.12)' }}>
+        <div style={{ width:64, height:64, background:'#EDF5F0', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 24px' }}>
+          <svg width="28" height="28" fill="none" stroke="#5A8A6A" strokeWidth="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 style={{ fontFamily:displayFont, fontSize:28, fontWeight:600, color:'#2C1810', marginBottom:12 }}>{t('orderPlaced')}</h2>
+        <p style={{ fontSize:15, color:'#8B6B5E', lineHeight:1.6, marginBottom:6 }}>{t('thankYou')}, <strong style={{ color:'#2C1810' }}>{form.name || ''}</strong>!</p>
+        <p style={{ fontSize:13, color:'#A8907F', marginBottom:20 }}>{t('confirmEmail')} {form.email}</p>
+        <div style={{ background:'#F9EDE6', borderRadius:12, padding:'14px 18px', marginBottom:16, fontSize:13, color:'#4A2D22' }}>
+          Order #LM-{Math.floor(Math.random()*90000+10000)} · {t('total')}: <strong>{formatBirr(total, lang)}</strong><br/>
+          {t('deliversIn')}
+        </div>
+        <div style={{ background:'#FDF9EF', border:'1.5px solid #EDD896', borderRadius:12, padding:'12px 16px', marginBottom:24, display:'flex', alignItems:'center', gap:10, textAlign:'left' }}>
+          <svg width="22" height="22" fill="none" stroke="#D4AF6E" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <div style={{ fontSize:12, color:'#8A6010', lineHeight:1.5 }}>
+            <strong>{t('paymentOnDelivery')}</strong><br/>
+            {t('paymentDeliveryNote')}
+          </div>
+        </div>
+        <button onClick={() => { setCartItems([]); setStep('cart'); setPage('home'); }} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 36px', height:48, fontSize:14, fontWeight:600, cursor:'pointer', width:'100%', fontFamily:'inherit' }}>{t('backToHome')}</button>
+      </div>
+    </div>
+  );
+
+  if (grouped.length === 0) return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', display:'flex', alignItems:'center', justifyContent:'center', padding:'140px 24px 80px', fontFamily }}>
+      <div style={{ textAlign:'center', maxWidth:400 }}>
+        <div style={{ width:72, height:72, background:'#F9EDE6', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 20px' }}>
+          <svg width="32" height="32" fill="none" stroke="#C49A7A" strokeWidth="1.5" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <h2 style={{ fontFamily:displayFont, fontSize:26, fontWeight:600, color:'#2C1810', marginBottom:10 }}>{t('yourCartEmpty')}</h2>
+        <p style={{ fontSize:14, color:'#8B6B5E', marginBottom:28 }}>{t('browseCollection')}</p>
+        <button onClick={() => setPage('shop')} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 32px', height:46, fontSize:14, fontWeight:600, cursor:'pointer', fontFamily:'inherit' }}>{t('shopProducts')}</button>
+      </div>
+    </div>
+  );
+
+  const steps = [t('yourCart'), t('deliveryDetails'), t('paymentMethod')];
+  const stepIdx = { cart:1, shipping:2, payment:3 }[step];
+
+  return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', paddingTop:72, fontFamily }}>
+      <div style={{ background:'#fff', borderBottom:'1px solid #EDE0D6', padding:'32px 48px 0' }}>
+        <div style={{ maxWidth:1100, margin:'0 auto' }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.2em', textTransform:'uppercase', color:'#C49A7A', marginBottom:8 }}>{t('checkout')}</div>
+          <h1 style={{ fontFamily:displayFont, fontSize:32, fontWeight:600, color:'#2C1810', marginBottom:24 }}>{t('yourCart')}</h1>
+          <div style={{ display:'flex', gap:0 }}>
+            {steps.map((s,i) => (
+              <div key={i} style={{ flex:1, display:'flex', flexDirection:'column', gap:8 }}>
+                <div style={{ display:'flex', alignItems:'center' }}>
+                  <div style={{ width:28, height:28, borderRadius:'50%', background: stepIdx>=i+1?'#C49A7A':'#EDE0D6', color: stepIdx>=i+1?'#fff':'#A8907F', display:'flex', alignItems:'center', justifyContent:'center', fontSize:12, fontWeight:600, flexShrink:0 }}>
+                    {stepIdx>i+1 ? <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> : i+1}
+                  </div>
+                  {i<steps.length-1 && <div style={{ flex:1, height:2, background: stepIdx>i+1?'#C49A7A':'#EDE0D6' }}/>}
+                </div>
+                <div style={{ fontSize:11, fontWeight: stepIdx===i+1?600:400, color: stepIdx===i+1?'#C49A7A':'#A8907F', paddingBottom:12 }}>{s}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth:1100, margin:'0 auto', padding:'40px 48px', display:'grid', gridTemplateColumns:'1fr 360px', gap:32 }}>
+        <div>
+          {step==='cart' && (
+            <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+              {grouped.map(p => (
+                <div key={p.id} style={{ background:'#fff', borderRadius:14, padding:16, display:'flex', gap:16, alignItems:'center', boxShadow:'0 2px 8px rgba(180,120,80,0.07)' }}>
+                  <div style={{ width:64, height:64, backgroundImage:`url(${p.photo})`, backgroundSize:'cover', backgroundPosition:'center', borderRadius:10, flexShrink:0 }}/>
+                  <div style={{ flex:1 }}>
+                    <div style={{ fontFamily:displayFont, fontSize:15, color:'#2C1810' }}>{p.name}</div>
+                    <div style={{ fontSize:12, color:'#A8907F', marginTop:2 }}>{p.category} · {formatBirr(p.price, lang)}</div>
+                  </div>
+                  <div style={{ display:'flex', alignItems:'center', gap:6, background:'#FAF6F0', borderRadius:9999, padding:'4px 6px' }}>
+                    <button onClick={() => updateQty(p.id, -1)} style={{ width:24, height:24, borderRadius:'50%', background:'#fff', border:'none', cursor:'pointer', fontSize:14, color:'#6B4A3C' }}>−</button>
+                    <span style={{ minWidth:18, textAlign:'center', fontSize:13, fontWeight:600, color:'#2C1810' }}>{p.qty}</span>
+                    <button onClick={() => updateQty(p.id, +1)} style={{ width:24, height:24, borderRadius:'50%', background:'#fff', border:'none', cursor:'pointer', fontSize:14, color:'#6B4A3C' }}>+</button>
+                  </div>
+                  <div style={{ minWidth:80, textAlign:'right', fontSize:14, fontWeight:600, color:'#2C1810' }}>{formatBirr(p.price*p.qty, lang)}</div>
+                  <button onClick={() => removeAll(p.id)} style={{ background:'none', border:'none', cursor:'pointer', color:'#A8907F', padding:6 }}>
+                    <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg>
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {step==='shipping' && (
+            <div style={{ background:'#fff', borderRadius:16, padding:24, boxShadow:'0 2px 12px rgba(180,120,80,0.08)', display:'flex', flexDirection:'column', gap:16 }}>
+              <h3 style={{ fontFamily:displayFont, fontSize:20, fontWeight:500, color:'#2C1810' }}>{t('deliveryDetails')}</h3>
+              <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>{inp(t('fullName'),'name', lang==='am'?'ሰላም ተሾመ':'Selam Teshome')}{inp(t('email'),'email','you@email.com','email')}</div>
+              {inp(t('phone'),'phone',PHONE_PLACEHOLDER,'tel')}
+              {inp(t('streetAddress'),'address', lang==='am'?'ቦሌ መድሃኒዓለም':'Bole Medhanialem')}
+              <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>{inp(t('city'),'city')}{inp(t('kebele'),'kebele','03/04')}</div>
+            </div>
+          )}
+
+          {step==='payment' && (
+            <div style={{ background:'#fff', borderRadius:16, padding:24, boxShadow:'0 2px 12px rgba(180,120,80,0.08)' }}>
+              <h3 style={{ fontFamily:displayFont, fontSize:20, fontWeight:500, color:'#2C1810', marginBottom:16 }}>{t('paymentMethod')}</h3>
+              <div style={{ background:'#FDF9EF', border:'2px solid #C49A7A', borderRadius:14, padding:20, display:'flex', alignItems:'center', gap:16 }}>
+                <div style={{ width:50, height:50, background:'#D4AF6E', borderRadius:12, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                  <svg width="24" height="24" fill="none" stroke="#fff" strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </div>
+                <div style={{ flex:1 }}>
+                  <div style={{ fontSize:16, fontWeight:600, color:'#2C1810', marginBottom:4 }}>{t('paymentOnDelivery')}</div>
+                  <div style={{ fontSize:13, color:'#8B6B5E', lineHeight:1.5 }}>{t('paymentDeliveryNote')}</div>
+                </div>
+                <svg width="24" height="24" fill="none" stroke="#C49A7A" strokeWidth="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <div style={{ marginTop:16, fontSize:12, color:'#A8907F', textAlign:'center' }}>{t('deliversIn')}</div>
+            </div>
+          )}
+
+          <div style={{ display:'flex', justifyContent:'space-between', marginTop:24 }}>
+            <button onClick={() => step==='cart' ? setPage('shop') : setStep(step==='payment'?'shipping':'cart')} style={{ background:'transparent', color:'#6B4A3C', border:'1.5px solid #DDD0C8', borderRadius:9999, padding:'0 24px', height:44, fontSize:14, fontWeight:500, cursor:'pointer', fontFamily:'inherit' }}>
+              {step==='cart' ? `← ${t('continueShopping')}` : `← ${t('back')}`}
+            </button>
+            <button onClick={async () => {
+              if (step==='cart') setStep('shipping');
+              else if (step==='shipping') setStep('payment');
+              else {
+                // Save order to backend (silently — falls back gracefully)
+                try {
+                  await fetch('admin/api.php?action=order_create', {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({
+                      name: form.name, email: form.email, phone: form.phone,
+                      address: form.address, city: form.city, kebele: form.kebele,
+                      items: grouped.map(p => ({ id: p.id, name: p.name, category: p.category, price: p.price, qty: p.qty })),
+                      subtotal, shipping, tax, total, lang,
+                    }),
+                  });
+                } catch (e) { /* offline / no backend — that's OK */ }
+                setStep('confirmed');
+              }
+            }} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 32px', height:44, fontSize:14, fontWeight:600, cursor:'pointer', boxShadow:'0 2px 14px rgba(196,154,122,0.28)', fontFamily:'inherit' }}>
+              {step==='cart' ? `${t('checkout')} →` : step==='shipping' ? `${t('paymentMethod')} →` : `${t('placeOrder')} · ${formatBirr(total, lang)}`}
+            </button>
+          </div>
+        </div>
+
+        {/* Summary */}
+        <div style={{ background:'#fff', borderRadius:16, padding:24, height:'fit-content', boxShadow:'0 2px 12px rgba(180,120,80,0.08)', position:'sticky', top:96 }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.15em', textTransform:'uppercase', color:'#A8907F', marginBottom:14 }}>{t('orderSummary')}</div>
+          <div style={{ display:'flex', flexDirection:'column', gap:10, marginBottom:16, paddingBottom:16, borderBottom:'1px solid #F5EDE6' }}>
+            {grouped.map(p => (
+              <div key={p.id} style={{ display:'flex', justifyContent:'space-between', fontSize:13, color:'#4A2D22', gap:8 }}>
+                <span style={{ flex:1 }}>{p.name} × {p.qty}</span>
+                <span style={{ whiteSpace:'nowrap' }}>{formatBirr(p.price*p.qty, lang)}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ display:'flex', flexDirection:'column', gap:8, marginBottom:14, fontSize:13, color:'#6B4A3C' }}>
+            <div style={{ display:'flex', justifyContent:'space-between' }}><span>{t('subtotal')}</span><span>{formatBirr(subtotal, lang)}</span></div>
+            <div style={{ display:'flex', justifyContent:'space-between' }}><span>{t('shipping')}</span><span>{shipping===0?t('free'):formatBirr(shipping, lang)}</span></div>
+            <div style={{ display:'flex', justifyContent:'space-between' }}><span>{t('tax')}</span><span>{formatBirr(tax, lang)}</span></div>
+          </div>
+          <div style={{ display:'flex', justifyContent:'space-between', paddingTop:14, borderTop:'1px solid #F5EDE6', fontSize:16, fontWeight:600, color:'#2C1810' }}>
+            <span>{t('total')}</span><span style={{ color:'#C49A7A' }}>{formatBirr(total, lang)}</span>
+          </div>
+          {subtotal < 5000 && step==='cart' && (
+            <div style={{ marginTop:14, fontSize:12, color:'#A8784E', background:'#FDF4EF', padding:'8px 12px', borderRadius:8 }}>
+              {t('addMoreShipping').replace('%s', formatBirr(5000-subtotal, lang))}
+            </div>
+          )}
+          <div style={{ marginTop:14, fontSize:11, color:'#A8907F', lineHeight:1.5, padding:'10px 12px', background:'#FAF6F0', borderRadius:8, display:'flex', gap:8, alignItems:'flex-start' }}>
+            <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24" style={{ flexShrink:0, marginTop:1 }}><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>{t('freeShipping')}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+Object.assign(window, { Cart });
+
+</script>
+
+<!-- StylistCard.jsx -->
+<script type="text/babel">
+// StylistCard — reusable stylist profile card (design-system component)
+// StylistsPage + ServicesPage — full stylist roster and service price list
+function StylistCard({
+  name = 'Marie',
+  role = 'Colour Specialist',
+  rating = 5,
+  reviews = 142,
+  bio = '15 years of experience in balayage, highlights and creative colour. Every treatment is personalised to suit your skin tone.',
+  specialties = ['Balayage', 'Highlights', 'Colour Correction', 'Glossing'],
+  photo = 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80&auto=format&fit=crop',
+  bookLabel,
+  onBook = () => {},
+}) {
+  const displayFont = "'Playfair Display', Georgia, serif";
+  return (
+    <div style={{ background:'#fff', borderRadius:20, overflow:'hidden', boxShadow:'0 2px 14px rgba(180,120,80,0.09)', display:'flex', flexDirection:'column', width:'100%', maxWidth:360, fontFamily:"'DM Sans', sans-serif" }}>
+      <div style={{ height:240, backgroundImage:`url(${photo})`, backgroundSize:'cover', backgroundPosition:'center 25%' }}/>
+      <div style={{ padding:'20px 24px 24px', flex:1, display:'flex', flexDirection:'column' }}>
+        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:6 }}>
+          <div>
+            <div style={{ fontFamily:displayFont, fontSize:20, fontWeight:500, color:'#2C1810' }}>{name}</div>
+            <div style={{ fontSize:13, color:'#A8907F', marginTop:2 }}>{role}</div>
+          </div>
+          <div style={{ textAlign:'right' }}>
+            <div style={{ color:'#D4AF6E', fontSize:13, letterSpacing:2 }}>{'★'.repeat(rating)}</div>
+            <div style={{ fontSize:11, color:'#C4B0A4', marginTop:2 }}>{reviews} reviews</div>
+          </div>
+        </div>
+        <p style={{ fontSize:13, color:'#6B4A3C', lineHeight:1.65, marginBottom:14, flex:1 }}>{bio}</p>
+        <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginBottom:16 }}>
+          {specialties.map(sp => (
+            <span key={sp} style={{ padding:'3px 10px', background:'#F5EDE6', borderRadius:9999, fontSize:11, fontWeight:500, color:'#8B6B5E' }}>{sp}</span>
+          ))}
+        </div>
+        <button onClick={onBook} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, height:42, fontSize:13, fontWeight:600, cursor:'pointer', width:'100%', fontFamily:'inherit', transition:'background 150ms' }}
+          onMouseEnter={e => e.currentTarget.style.background='#A8784E'}
+          onMouseLeave={e => e.currentTarget.style.background='#C49A7A'}
+        >{bookLabel || ('Book with ' + name)}</button>
+      </div>
+    </div>
+  );
+}
+
+const StylistsPage = ({ setPage }) => {
+  const { t, lang } = useLang();
+  const fontFamily = getLangFontFamily(lang);
+  const displayFont = getDisplayFontFamily(lang);
+
+  const stylists = [
+    { name:'Marie', role:'Colour Specialist', rating:5, reviews:142, bio:'15 years of experience in balayage, highlights and creative colour. Marie personalises every colour treatment to suit your skin tone.', specialties:['Balayage','Highlights','Colour Correction','Glossing'], photo:'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80&auto=format&fit=crop' },
+    { name:'Léa', role:'Cut & Style Expert', rating:5, reviews:98, bio:'Léa brings a modern, refined edge to every cut. Whether a bold transformation or a refined trim, her precision is unmatched.', specialties:['Precision Cuts','Blowdry','Updos','Fringe Cutting'], photo:'https://images.unsplash.com/photo-1595867818082-083862f3d630?w=600&q=80&auto=format&fit=crop' },
+    { name:'Sofia', role:'Extensions Specialist', rating:5, reviews:76, bio:'Specialising in seamless tape-in and clip-in extensions, Sofia creates natural-looking length and volume.', specialties:['Tape-In','Clip-Ins','Volume','Length'], photo:'https://images.unsplash.com/photo-1554519515-242161756769?w=600&q=80&auto=format&fit=crop' },
+    { name:'Camille', role:'Treatment & Scalp Care', rating:4, reviews:64, bio:'A certified trichologist, Camille focuses on scalp health and restorative treatments for damaged hair.', specialties:['Keratin','Deep Conditioning','Scalp Treatments','Bond Repair'], photo:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&q=80&auto=format&fit=crop' },
+    { name:'Nadia', role:'Curl Specialist', rating:5, reviews:88, bio:'Nadia is passionate about natural and curly hair. She uses curl-defining techniques and moisture-rich products.', specialties:['Curl Defining','Dry Cutting','Natural Hair','Twist Styles'], photo:'https://images.unsplash.com/photo-1605980776566-0486c3ac7617?w=600&q=80&auto=format&fit=crop' },
+    { name:'Elise', role:'Bridal & Special Events', rating:5, reviews:113, bio:'Elise has styled over 300 brides. Her updo techniques make every special occasion unforgettable.', specialties:['Bridal Updos','Wedding Parties','Formal Styles','Accessory Styling'], photo:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80&auto=format&fit=crop' },
+  ];
+
+  return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', paddingTop:72, fontFamily }}>
+      <div style={{ background:'#F9EDE6', padding:'52px 48px 48px', borderBottom:'1px solid #EDE0D6' }}>
+        <div style={{ maxWidth:1200, margin:'0 auto' }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#C49A7A', marginBottom:10 }}>{t('theTeam')}</div>
+          <h1 style={{ fontFamily:displayFont, fontSize:'clamp(28px,4vw,52px)', fontWeight:700, color:'#2C1810', letterSpacing:'-0.02em', marginBottom:12 }}>{t('meetTheHands')}<br/>{t('behindTheMagic')}</h1>
+        </div>
+      </div>
+      <div style={{ maxWidth:1200, margin:'0 auto', padding:'48px 48px' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(320px,1fr))', gap:24 }}>
+          {stylists.map(s => (
+            <div key={s.name} style={{ background:'#fff', borderRadius:20, overflow:'hidden', boxShadow:'0 2px 14px rgba(180,120,80,0.09)', display:'flex', flexDirection:'column' }}>
+              <div style={{ height:240, backgroundImage:`url(${s.photo})`, backgroundSize:'cover', backgroundPosition:'center 25%' }}/>
+              <div style={{ padding:'20px 24px 24px', flex:1, display:'flex', flexDirection:'column' }}>
+                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:6 }}>
+                  <div>
+                    <div style={{ fontFamily:displayFont, fontSize:20, fontWeight:500, color:'#2C1810' }}>{s.name}</div>
+                    <div style={{ fontSize:13, color:'#A8907F', marginTop:2 }}>{s.role}</div>
+                  </div>
+                  <div style={{ textAlign:'right' }}>
+                    <div style={{ color:'#D4AF6E', fontSize:13, letterSpacing:2 }}>{'★'.repeat(s.rating)}</div>
+                    <div style={{ fontSize:11, color:'#C4B0A4', marginTop:2 }}>{s.reviews} reviews</div>
+                  </div>
+                </div>
+                <p style={{ fontSize:13, color:'#6B4A3C', lineHeight:1.65, marginBottom:14, flex:1 }}>{s.bio}</p>
+                <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginBottom:16 }}>
+                  {s.specialties.map(sp => (
+                    <span key={sp} style={{ padding:'3px 10px', background:'#F5EDE6', borderRadius:9999, fontSize:11, fontWeight:500, color:'#8B6B5E' }}>{sp}</span>
+                  ))}
+                </div>
+                <button onClick={() => setPage('booking')} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, height:42, fontSize:13, fontWeight:600, cursor:'pointer', width:'100%', fontFamily:'inherit', transition:'background 150ms' }}
+                  onMouseEnter={e => e.currentTarget.style.background='#A8784E'}
+                  onMouseLeave={e => e.currentTarget.style.background='#C49A7A'}
+                >{t('bookWith')} {s.name}</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ServicesPage = ({ setPage }) => {
+  const { t, lang } = useLang();
+  const fontFamily = getLangFontFamily(lang);
+  const displayFont = getDisplayFontFamily(lang);
+
+  const cats = [
+    { name:'Cut & Style', priceFrom:800, items:[['Haircut & Blowdry',800],['Haircut Only',500],['Blowdry & Style',450],['Fringe Trim',200]] },
+    { name:'Colour', priceFrom:3000, items:[['Full Colour',3500],['Highlights (full head)',4200],['Balayage',5500],['Colour Correction','from 6,000'],['Glossing Treatment',1500]] },
+    { name:'Treatments', priceFrom:1200, items:[['Deep Conditioning',1500],['Keratin Treatment',5000],['Bond Repair',1800],['Scalp Treatment',1600],['Olaplex',1200]] },
+    { name:'Makeup', priceFrom:1800, items:[['Day Look',1800],['Evening / Glam',2500],['Bridal Makeup',5500],['Bridesmaid Makeup','from 2,000'],['Lash Application',800]] },
+    { name:'Extensions', priceFrom:5500, items:[['Tape-In (full set)','from 8,000'],['Clip-In Fitting',1500],['Extension Consultation','Free'],['Removal & Refit',3500]] },
+    { name:'Occasions', priceFrom:1800, items:[['Bridal Trial',2500],['Bridal Day (hair + makeup)',8500],['Updo / Special Event',1800],['Bridesmaid Package','from 1,400']] },
+  ];
+
+  const fmt = (v) => typeof v === 'number' ? formatBirr(v, lang) : (v.startsWith('from') ? v.replace('from', lang==='am'?'ከ':lang==='ti'?'ካብ':lang==='om'?'irraa':'from') + ' Br' : v);
+
+  return (
+    <div style={{ minHeight:'100vh', background:'#FAF6F0', paddingTop:72, fontFamily }}>
+      <div style={{ background:'#2C1810', padding:'52px 48px 48px' }}>
+        <div style={{ maxWidth:1100, margin:'0 auto' }}>
+          <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#D4AF6E', marginBottom:10 }}>{t('whatWeOffer')}</div>
+          <h1 style={{ fontFamily:displayFont, fontSize:'clamp(28px,4vw,52px)', fontWeight:700, color:'#FFFDF9', letterSpacing:'-0.02em' }}>{t('services')}</h1>
+        </div>
+      </div>
+      <div style={{ maxWidth:1100, margin:'0 auto', padding:'48px 48px' }}>
+        <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
+          {cats.map(c => (
+            <div key={c.name} style={{ background:'#fff', borderRadius:16, overflow:'hidden', boxShadow:'0 2px 12px rgba(180,120,80,0.08)' }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'20px 24px', borderBottom:'1px solid #F5EDE6' }}>
+                <div style={{ fontFamily:displayFont, fontSize:20, fontWeight:500, color:'#2C1810' }}>{c.name}</div>
+                <div style={{ fontSize:13, color:'#C49A7A', fontWeight:500 }}>{lang==='am'?'ከ':lang==='ti'?'ካብ':lang==='om'?'irraa':'from'} {formatBirr(c.priceFrom, lang)}</div>
+              </div>
+              <div style={{ padding:'16px 24px 20px', display:'flex', flexDirection:'column', gap:8 }}>
+                {c.items.map(([n,v]) => (
+                  <div key={n} style={{ display:'flex', justifyContent:'space-between', fontSize:14, color:'#6B4A3C', padding:'4px 0', borderBottom:'1px solid #FAF6F0' }}>
+                    <span>{n}</span>
+                    <span style={{ fontWeight:500, color:'#2C1810' }}>{fmt(v)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ textAlign:'center', marginTop:48 }}>
+          <button onClick={() => setPage('booking')} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 40px', height:52, fontSize:15, fontWeight:600, cursor:'pointer', boxShadow:'0 4px 16px rgba(196,154,122,0.28)', fontFamily:'inherit' }}>{t('bookAppointment')}</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+Object.assign(window, { StylistCard, StylistsPage, ServicesPage });
+
+</script>
+
+<!-- Footer.jsx -->
+<script type="text/babel">
+// Footer.jsx — Site footer (Addis Ababa)
+function Footer({ setPage }) {
+  const { t, lang } = useLang();
+  const fontFamily = getLangFontFamily(lang);
+  return (
+    <footer style={{ background:'#1A0D07', padding:'64px 48px 32px', color:'rgba(255,253,249,0.7)', fontFamily }}>
+      <div style={{ maxWidth:1200, margin:'0 auto' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr', gap:40, marginBottom:48 }}>
+          <div>
+            <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:16 }}>
+              <svg width="22" height="22" fill="none" stroke="#D4AF6E" strokeWidth="1.5" strokeLinecap="round" viewBox="0 0 28 28">
+                <circle cx="7" cy="7" r="3.5"/><circle cx="7" cy="21" r="3.5"/>
+                <line x1="10" y1="9.5" x2="24" y2="14"/><line x1="10" y1="18.5" x2="24" y2="14"/>
+                <line x1="24" y1="14" x2="28" y2="17"/><line x1="24" y1="14" x2="28" y2="11"/>
+              </svg>
+              <span style={{ fontFamily:"'Playfair Display',serif", fontSize:20, color:'#FFFDF9' }}>Habtom bete-webet</span>
+            </div>
+            <p style={{ fontSize:14, lineHeight:1.7, maxWidth:280, marginBottom:20 }}>
+              {t('aboutLumiere')}
+            </p>
+            <div style={{ display:'flex', flexDirection:'column', gap:6, fontSize:13, color:'rgba(255,253,249,0.55)', marginBottom:16 }}>
+              <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                <svg width="14" height="14" fill="none" stroke="#D4AF6E" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {t('address')}
+              </div>
+              <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                <svg width="14" height="14" fill="none" stroke="#D4AF6E" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                {PHONE_DISPLAY}
+              </div>
+              <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                <svg width="14" height="14" fill="none" stroke="#D4AF6E" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                hello@lumiere.et
+              </div>
+            </div>
+            <div style={{ display:'flex', gap:12 }}>
+              {['instagram','facebook','telegram'].map(s => (
+                <div key={s} style={{ width:36, height:36, borderRadius:9999, background:'rgba(255,253,249,0.08)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', transition:'background 150ms' }}
+                  onMouseEnter={e => e.currentTarget.style.background='rgba(212,175,110,0.2)'}
+                  onMouseLeave={e => e.currentTarget.style.background='rgba(255,253,249,0.08)'}
+                >
+                  <svg width="15" height="15" fill="none" stroke="#D4AF6E" strokeWidth="1.8" viewBox="0 0 24 24">
+                    {s==='instagram' && <><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></>}
+                    {s==='facebook' && <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>}
+                    {s==='telegram' && <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>}
+                  </svg>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {[
+            { title:t('visit'), links:[t('ourStylists'), t('services'), t('bookAnAppointment'), t('giftCards')] },
+            { title:t('shop'), links:[t('allProducts'), t('shampoo'), t('treatments'), t('styling')] },
+            { title:t('about'), links:[t('ourStory'), t('careers'), t('press'), t('contactUs')] },
+          ].map(col => (
+            <div key={col.title}>
+              <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.18em', textTransform:'uppercase', color:'#D4AF6E', marginBottom:16 }}>{col.title}</div>
+              <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
+                {col.links.map(l => (
+                  <a key={l} onClick={() => setPage('home')} style={{ fontSize:14, color:'rgba(255,253,249,0.6)', cursor:'pointer', transition:'color 150ms', textDecoration:'none' }}
+                    onMouseEnter={e => e.currentTarget.style.color='#FFFDF9'}
+                    onMouseLeave={e => e.currentTarget.style.color='rgba(255,253,249,0.6)'}
+                  >{l}</a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ borderTop:'1px solid rgba(255,253,249,0.08)', paddingTop:24, display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12 }}>
+          <div style={{ fontSize:13, color:'rgba(255,253,249,0.35)' }}>
+            © 2026 Habtom bete-webet · {t('address')}
+          </div>
+          <div style={{ display:'flex', gap:24, fontSize:13, color:'rgba(255,253,249,0.35)' }}>
+            <a style={{ cursor:'pointer' }}>{t('privacy')}</a>
+            <a style={{ cursor:'pointer' }}>{t('terms')}</a>
+            <a style={{ cursor:'pointer' }}>{t('accessibility')}</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+Object.assign(window, { Footer });
+
+</script>
+
+<!-- App root -->
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  });
+}
+
+const HomePage = ({ setPage, addToCart }) => {
+  const { t, lang } = useLang();
+  useReveal();
+  return (
+    <div>
+      <Hero setPage={setPage} />
+      <div className="reveal"><ServicesSection setPage={setPage} /></div>
+      <div className="reveal"><StylistTeaser setPage={setPage} /></div>
+      <div className="reveal"><InspirationGallery /></div>
+      <div className="reveal"><ProductTeaser setPage={setPage} addToCart={addToCart} /></div>
+      <div className="reveal"><TestimonialSection /></div>
+      <div className="reveal">
+        <section style={{ background:'#F9EDE6', padding:'80px 48px', textAlign:'center', fontFamily: getLangFontFamily(lang) }}>
+          <div style={{ maxWidth:600, margin:'0 auto' }}>
+            <div style={{ fontSize:11, fontWeight:600, letterSpacing:'0.22em', textTransform:'uppercase', color:'#C49A7A', marginBottom:14 }}>{t('readyToTransform')}</div>
+            <h2 style={{ fontFamily: getDisplayFontFamily(lang), fontSize:'clamp(26px,3.5vw,44px)', fontWeight:600, color:'#2C1810', marginBottom:20, letterSpacing:'-0.02em' }}>
+              {t('bestHairDayCta')}
+            </h2>
+            <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
+              <button onClick={() => setPage('booking')} style={{ background:'#C49A7A', color:'#FFFDF9', border:'none', borderRadius:9999, padding:'0 36px', height:52, fontSize:15, fontWeight:600, cursor:'pointer', boxShadow:'0 4px 16px rgba(196,154,122,0.28)', transition:'all 200ms', fontFamily:'inherit' }}
+                onMouseEnter={e => { e.currentTarget.style.background='#A8784E'; e.currentTarget.style.transform='translateY(-2px)'; }}
+                onMouseLeave={e => { e.currentTarget.style.background='#C49A7A'; e.currentTarget.style.transform=''; }}
+              >{t('bookAnAppointment')}</button>
+              <button onClick={() => setPage('shop')} style={{ background:'transparent', color:'#C49A7A', border:'1.5px solid #C49A7A', borderRadius:9999, padding:'0 32px', height:52, fontSize:15, fontWeight:500, cursor:'pointer', transition:'all 200ms', fontFamily:'inherit' }}
+                onMouseEnter={e => { e.currentTarget.style.background='#C49A7A'; e.currentTarget.style.color='#FFFDF9'; }}
+                onMouseLeave={e => { e.currentTarget.style.background='transparent'; e.currentTarget.style.color='#C49A7A'; }}
+              >{t('exploreProducts')}</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <Footer setPage={setPage} />
+    </div>
+  );
+};
+
+const App = () => {
+  const [page, setPage] = useState(() => localStorage.getItem('ls_page') || 'home');
+  const [cartItems, setCartItems] = useState([]);
+
+  useEffect(() => {
+    localStorage.setItem('ls_page', page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [page]);
+
+  const addToCart = (p) => setCartItems(prev => [...prev, p]);
+  const cartCount = cartItems.length;
+
+  const renderPage = () => {
+    switch(page) {
+      case 'home':     return <HomePage setPage={setPage} addToCart={addToCart} />;
+      case 'booking':  return <BookingFlow setPage={setPage} />;
+      case 'shop':     return <Shop addToCart={addToCart} cartItems={cartItems} />;
+      case 'cart':     return <Cart setPage={setPage} cartItems={cartItems} setCartItems={setCartItems} />;
+      case 'stylists': return <StylistsPage setPage={setPage} />;
+      case 'services': return <ServicesPage setPage={setPage} />;
+      default:         return <HomePage setPage={setPage} addToCart={addToCart} />;
+    }
+  };
+
+  return (
+    <LangProvider>
+      <Header page={page} setPage={setPage} cartCount={cartCount} />
+      <div className="fade-up" key={page}>
+        {renderPage()}
+      </div>
+      {page !== 'home' && page !== 'booking' && page !== 'cart' && (
+        <Footer setPage={setPage} />
+      )}
+    </LangProvider>
+  );
+};
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
